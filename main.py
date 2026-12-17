@@ -1249,6 +1249,8 @@ class SlideShowWindow(QtWidgets.QWidget):
         self.anim_start_time = QtCore.QTime.currentTime()
         self.animating = True
         self.is_transitioning = True
+        self._grid_effect_complete = False
+        self._shutter_effect_complete = False
 
         next_item = QtWidgets.QGraphicsPixmapItem()
 
@@ -2193,6 +2195,28 @@ class SlideShowWindow(QtWidgets.QWidget):
         if not self.current_item or not self.next_item:
             return
 
+        if getattr(self, "_grid_effect_complete", False):
+            return
+
+        if not hasattr(self, "_grid_original_pixmap"):
+            self._grid_original_pixmap = self.next_item.pixmap()
+
+        pixmap = self._grid_original_pixmap
+        if pixmap.isNull():
+            return
+
+        if t >= 1.0:
+            # is_transitioning stays set until the display interval ends,
+            # so finish the masked effect once instead of rebuilding the
+            # full pixmap on every remaining animation frame.
+            self.current_item.setOpacity(0.0)
+            self.current_item.setZValue(0.0)
+            self.next_item.setPixmap(pixmap)
+            self.next_item.setOpacity(1.0)
+            self.next_item.setZValue(2.0)
+            self._grid_effect_complete = True
+            return
+
         rows = 7
         cols = 7
         total = rows * cols
@@ -2203,13 +2227,6 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         self.next_item.setOpacity(1.0)
         self.next_item.setZValue(2.0)
-
-        if not hasattr(self, "_grid_original_pixmap"):
-            self._grid_original_pixmap = self.next_item.pixmap()
-
-        pixmap = self._grid_original_pixmap
-        if pixmap.isNull():
-            return
 
         if not hasattr(self, "_grid_cells"):
             cells = [(r, c) for r in range(rows) for c in range(cols)]
@@ -2236,12 +2253,29 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         self.next_item.setPixmap(masked)
 
-        if t >= 1.0:
-            self.next_item.setPixmap(pixmap)
-            self.current_item.setOpacity(0.0)
-
     def _apply_shutter_effect(self, t: float):
         if not self.current_item or not self.next_item:
+            return
+
+        if getattr(self, "_shutter_effect_complete", False):
+            return
+
+        if not hasattr(self, "_shutter_original_pixmap"):
+            self._shutter_original_pixmap = self.next_item.pixmap()
+
+        pixmap = self._shutter_original_pixmap
+        if pixmap.isNull():
+            return
+
+        if t >= 1.0:
+            # See _apply_grid_effect: do not rebuild the full masked
+            # pixmap after the transition itself has finished.
+            self.current_item.setOpacity(0.0)
+            self.current_item.setZValue(0.0)
+            self.next_item.setPixmap(pixmap)
+            self.next_item.setOpacity(1.0)
+            self.next_item.setZValue(2.0)
+            self._shutter_effect_complete = True
             return
 
         bands = 16
@@ -2251,13 +2285,6 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         self.next_item.setOpacity(1.0)
         self.next_item.setZValue(2.0)
-
-        if not hasattr(self, "_shutter_original_pixmap"):
-            self._shutter_original_pixmap = self.next_item.pixmap()
-
-        pixmap = self._shutter_original_pixmap
-        if pixmap.isNull():
-            return
 
         masked = QtGui.QPixmap(pixmap.size())
         masked.fill(QtCore.Qt.transparent)
@@ -2293,10 +2320,6 @@ class SlideShowWindow(QtWidgets.QWidget):
         painter.end()
 
         self.next_item.setPixmap(masked)
-
-        if t >= 1.0:
-            self.next_item.setPixmap(pixmap)
-            self.current_item.setOpacity(0.0)
 
     def _calculate_ken_burns_t(self, t_linear):
         return t_linear
@@ -2355,6 +2378,9 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         if hasattr(self, "_shutter_original_pixmap"):
             delattr(self, "_shutter_original_pixmap")
+
+        self._grid_effect_complete = False
+        self._shutter_effect_complete = False
 
         if (
             self.next_item
