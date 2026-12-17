@@ -24,6 +24,11 @@ import glob
 import json
 import random
 import math
+import re
+import threading
+import time
+import urllib.request
+import webbrowser
 from typing import List, Tuple, Dict, Any
 from PyQt5 import QtWidgets, QtCore, QtGui
 from datetime import datetime
@@ -155,6 +160,13 @@ except ImportError:
     print("Warning: pillow-avif-plugin not installed. AVIF support disabled.")
 
 PROFILES_FILE = "profiles.json"
+APP_VERSION = "2.5"
+UPDATE_FIELDS = (
+    "update_last_check",
+    "update_notified_version",
+    "update_known_version",
+    "update_known_url",
+)
 ANIM_FPS = 24
 
 # Keep the spiral restrained: a fixed total angle would become much faster
@@ -2628,6 +2640,69 @@ def _save_profiles_data(data: Dict[str, Any]):
         print(f"Error saving profiles: {e }")
 
 
+def _version_tuple(text):
+    """Return a numeric tuple for tags such as "2.6" or "v2.6.1"."""
+    if not isinstance(text, str):
+        return None
+    match = re.fullmatch(r"[vV]?(\d+(?:\.\d+)*)", text.strip())
+    if not match:
+        return None
+    return tuple(int(part) for part in match.group(1).split("."))
+
+
+def _is_newer_version(version, current=APP_VERSION):
+    candidate = _version_tuple(version)
+    installed = _version_tuple(current)
+    if candidate is None or installed is None:
+        return False
+    length = max(len(candidate), len(installed))
+    return candidate + (0,) * (length - len(candidate)) > installed + (0,) * (
+        length - len(installed)
+    )
+
+
+def _valid_update_url(url):
+    return (
+        isinstance(url, str)
+        and url.startswith("https://github.com/sitar-j/Cinematic_Slideshow/")
+        and not any(ch.isspace() or ch in "\"'<>" for ch in url)
+    )
+
+
+def _validated_update(version, url):
+    if _version_tuple(version) is None:
+        return None
+    version = version.strip().lstrip("vV")
+    if not _is_newer_version(version) or not _valid_update_url(url):
+        return None
+    return {"version": version, "url": url}
+
+
+def _update_from_release_data(data):
+    """Return an update dict, {} when latest is not newer, or None if invalid."""
+    if not isinstance(data, dict):
+        return None
+    tag = data.get("tag_name")
+    if _version_tuple(tag) is None:
+        return None
+    if not _is_newer_version(tag):
+        return {}
+    return _validated_update(tag, data.get("html_url"))
+
+
+def _fetch_latest_update():
+    request = urllib.request.Request(
+        "https://api.github.com/repos/sitar-j/Cinematic_Slideshow/releases/latest",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": f"Cinematic-Slideshow/{APP_VERSION}",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=10) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    return _update_from_release_data(data)
+
+
 def show_about_dialog(parent_widget):
     dialog = QtWidgets.QDialog(parent_widget)
     dialog.setWindowTitle(tr("title_about"))
@@ -2699,9 +2774,9 @@ def show_about_dialog(parent_widget):
         "<h1 style='margin: 0; color: #2c3e50;'>Cinematic Slideshow</h1>"
     )
 
-    version_info = QtWidgets.QLabel("""
+    version_info = QtWidgets.QLabel(f"""
     <p style='margin: 5px 0; color: #7f8c8d; font-size: 12px;'>
-    <b>Version :</b> 2.5<br>
+    <b>Version :</b> {APP_VERSION}<br>
     <b>Release :</b> December, 2026<br>
     <b>Build :</b> Python + PyQt5
     </p>
@@ -2807,6 +2882,8 @@ def show_about_dialog(parent_widget):
 
 class MainWindow(QtWidgets.QWidget):
 
+    _update_check_finished = QtCore.pyqtSignal(object)
+
     DEFAULT_FONT_FAMILY = "Yu Gothic UI"
     DEFAULT_FONT_SIZE = 18
     DEFAULT_FONT_BOLD = True
@@ -2824,6 +2901,8 @@ class MainWindow(QtWidgets.QWidget):
 
         self.slideshow_window = None
         self._original_profile = None
+        self._update_info = None
+        self._pending_update_url = None
 
         self.profile_combo = QtWidgets.QComboBox()
         self.profile_combo.setMinimumWidth(150)
@@ -3288,9 +3367,9 @@ class MainWindow(QtWidgets.QWidget):
             "<h1 style='margin: 0; color: #2c3e50;'>Cinematic Slideshow</h1>"
         )
 
-        version_info = QtWidgets.QLabel("""
+        version_info = QtWidgets.QLabel(f"""
         <p style='margin: 5px 0; color: #7f8c8d; font-size: 12px;'>
-        <b>Version :</b> 2.5<br>
+        <b>Version :</b> {APP_VERSION}<br>
         <b>Release :</b> December, 2026<br>
         <b>Build :</b> Python + PyQt5
         </p>
@@ -3393,7 +3472,13 @@ class MainWindow(QtWidgets.QWidget):
         else:
             disclaimer.setText(tr("msg_disclaimer"))
 
+        self.update_info_label = QtWidgets.QLabel()
+        self.update_info_label.setWordWrap(True)
+        self.update_info_label.setOpenExternalLinks(True)
+        self.update_info_label.setVisible(False)
+
         info_tab_layout.addLayout(header_layout)
+        info_tab_layout.addWidget(self.update_info_label)
         info_tab_layout.addWidget(license_info)
         info_tab_layout.addWidget(footer)
         info_tab_layout.addWidget(disclaimer)
@@ -3434,6 +3519,11 @@ class MainWindow(QtWidgets.QWidget):
 
         self._load_profiles()
         self._setup_system_tray()
+        self._update_check_finished.connect(self._on_update_check_finished)
+        QtCore.QTimer.singleShot(10000, self._check_update)
+        self._update_timer = QtCore.QTimer(self)
+        self._update_timer.timeout.connect(self._check_update)
+        self._update_timer.start(24 * 60 * 60 * 1000)
 
     def _on_language_changed(self):
         global current_lang
@@ -3574,6 +3664,7 @@ class MainWindow(QtWidgets.QWidget):
 
             if has_changes:
                 if hasattr(self, "tray_icon") and self.tray_icon.isVisible():
+                    self._pending_update_url = None
                     self.tray_icon.showMessage(
                         "Cinematic Slideshow",
                         tr("msg_restart_required"),
@@ -3695,6 +3786,10 @@ class MainWindow(QtWidgets.QWidget):
 
     def _load_profiles(self):
         data = load_profiles()
+        self._update_info = _validated_update(
+            data.get("update_known_version"), data.get("update_known_url")
+        )
+        self._refresh_update_info()
         self.profiles = data.get("profiles", {})
         self.profiles.pop("global_settings", None)
 
@@ -3719,6 +3814,15 @@ class MainWindow(QtWidgets.QWidget):
                 "global_settings": {"language": current_lang},
                 "profiles": self.profiles,
             }
+            try:
+                with open(PROFILES_FILE, "r", encoding="utf-8") as f:
+                    existing = json.load(f)
+                if isinstance(existing, dict):
+                    for field in UPDATE_FIELDS:
+                        if field in existing:
+                            data[field] = existing[field]
+            except Exception:
+                pass
             with open(PROFILES_FILE, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=4)
         except Exception as e:
@@ -4713,6 +4817,92 @@ class MainWindow(QtWidgets.QWidget):
             )
             self.slideshow_window = None
 
+    def _refresh_update_info(self):
+        label = getattr(self, "update_info_label", None)
+        if label is None:
+            return
+        info = getattr(self, "_update_info", None)
+        if info:
+            text = tr("update_available_link").format(version=info["version"])
+            label.setText(f'<a href="{info["url"]}">{text}</a>')
+            label.setVisible(True)
+        else:
+            label.clear()
+            label.setVisible(False)
+
+    def _check_update(self):
+        now = time.time()
+        data = load_profiles()
+        try:
+            last = float(data.get("update_last_check", 0))
+        except (TypeError, ValueError):
+            last = 0
+        if now - last < 20 * 60 * 60:
+            return
+        data["update_last_check"] = now
+        _save_profiles_data(data)
+
+        def work():
+            try:
+                result = _fetch_latest_update()
+            except Exception:
+                return  # offline / rate limited: stay silent
+            if result is not None:
+                self._update_check_finished.emit(result)
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _on_update_check_finished(self, info):
+        data = load_profiles()
+        if not info:
+            self._update_info = None
+            data.pop("update_known_version", None)
+            data.pop("update_known_url", None)
+            _save_profiles_data(data)
+            self._refresh_update_info()
+            return
+
+        info = _validated_update(info.get("version"), info.get("url"))
+        if info is None:
+            return
+        self._update_info = info
+        data["update_known_version"] = info["version"]
+        data["update_known_url"] = info["url"]
+
+        tray = getattr(self, "tray_icon", None)
+        notify = (
+            data.get("update_notified_version") != info["version"]
+            and tray is not None
+            and tray.isVisible()
+        )
+        if notify:
+            data["update_notified_version"] = info["version"]
+        _save_profiles_data(data)
+        self._refresh_update_info()
+
+        if notify:
+            self._pending_update_url = info["url"]
+            tray.showMessage(
+                tr("update_notification_title"),
+                tr("update_notification_body").format(version=info["version"]),
+                QtWidgets.QSystemTrayIcon.Information,
+                10000,
+            )
+            QtCore.QTimer.singleShot(
+                15000,
+                lambda url=info["url"]: self._expire_pending_update(url),
+            )
+
+    def _expire_pending_update(self, url):
+        if getattr(self, "_pending_update_url", None) == url:
+            self._pending_update_url = None
+
+    def _on_tray_message_clicked(self):
+        url = getattr(self, "_pending_update_url", None)
+        self._pending_update_url = None
+        if _valid_update_url(url):
+            webbrowser.open(url)
+
     def _setup_system_tray(self):
 
         if not QtWidgets.QSystemTrayIcon.isSystemTrayAvailable():
@@ -4735,6 +4925,7 @@ class MainWindow(QtWidgets.QWidget):
         self._create_tray_menu()
 
         self.tray_icon.activated.connect(self._on_tray_activated)
+        self.tray_icon.messageClicked.connect(self._on_tray_message_clicked)
 
         self.tray_icon.show()
 

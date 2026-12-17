@@ -2674,5 +2674,41 @@
     "de": "Wird vorbereitet...",
     "pt": "Preparando...",
     "it": "Preparazione..."
+  },
+  "update_notification_title": {
+    "ja": "Cinematic Slideshowの更新",
+    "en": "Cinematic Slideshow update",
+    "zh-CN": "Cinematic Slideshow 更新",
+    "zh-TW": "Cinematic Slideshow 更新",
+    "ko": "Cinematic Slideshow 업데이트",
+    "es": "Actualización de Cinematic Slideshow",
+    "fr": "Mise à jour de Cinematic Slideshow",
+    "de": "Cinematic Slideshow – Update",
+    "pt": "Atualização do Cinematic Slideshow",
+    "it": "Aggiornamento di Cinematic Slideshow"
+  },
+  "update_notification_body": {
+    "ja": "バージョン {version} が公開されています。クリックするとリリースページを開きます。",
+    "en": "Version {version} is available. Click to open the release page.",
+    "zh-CN": "版本 {version} 已发布。点击打开发布页面。",
+    "zh-TW": "版本 {version} 已發布。按一下開啟發行頁面。",
+    "ko": "버전 {version}이(가) 공개되었습니다. 클릭하면 릴리스 페이지가 열립니다.",
+    "es": "La versión {version} está disponible. Haz clic para abrir la página de la versión.",
+    "fr": "La version {version} est disponible. Cliquez pour ouvrir la page de publication.",
+    "de": "Version {version} ist verfügbar. Klicken Sie, um die Release-Seite zu öffnen.",
+    "pt": "A versão {version} está disponível. Clique para abrir a página da versão.",
+    "it": "La versione {version} è disponibile. Fai clic per aprire la pagina della release."
+  },
+  "update_available_link": {
+    "ja": "新しいバージョン {version} が公開されています",
+    "en": "A new version, {version}, is available",
+    "zh-CN": "新版本 {version} 已发布",
+    "zh-TW": "新版本 {version} 已發布",
+    "ko": "새 버전 {version}이(가) 공개되었습니다",
+    "es": "Hay una nueva versión disponible: {version}",
+    "fr": "Une nouvelle version est disponible : {version}",
+    "de": "Eine neue Version ist verfügbar: {version}",
+    "pt": "Uma nova versão está disponível: {version}",
+    "it": "È disponibile una nuova versione: {version}"
   }
 }

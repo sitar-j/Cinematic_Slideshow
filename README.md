@@ -42,6 +42,7 @@
 
 ### Tips（ヒント）
 - If proper scaling is not achieved in a multi-monitor environment with different scaling settings, try setting "System (Enhanced)" under "Override high DPI scaling behavior" in the application's compatibility settings.（スケーリングの異なるマルチモニター環境で適切なスケーリングが得られない場合は、アプリケーションの互換性設定にある「高DPI設定の変更」で「システム（拡張）」をお試しください）
+- About once a day, the application checks GitHub for the latest release and, if a newer version is available, notifies you through the system tray and the Info tab. It does not download or install updates automatically, and sends no profile or image information; GitHub receives only the ordinary network request.（1日1回程度、GitHubの最新リリースを確認し、新しいバージョンがあればシステムトレイと情報タブでお知らせします。更新の自動ダウンロードやインストールは行わず、プロファイルや画像の情報も送信しません。GitHubへ送られるのは通常のネットワークリクエストのみです）
 
 ### Known Issues（既知の問題）
 - Black bars may temporarily appear when using the Ken Burns effect.（Ken Burns効果中に一時的に黒帯が表示される場合があります）
