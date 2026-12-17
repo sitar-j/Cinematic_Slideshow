@@ -27,7 +27,7 @@
 - Display Method: Pan-and-Scan / Letterbox（表示方法: パン＆スキャン / レターボックス）
 - Display Time: Display time for each image (1-60 seconds)（表示時間: 各画像の表示時間（1-60秒））
 - File Name Display: Set the image file name display（ファイル名表示: 画像ファイル名の表示設定）
-- Language: English / Japanese（日本語）
+- Language: Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, French, German, Portuguese, Italian（日本語、英語、簡体字中国語、繁体字中国語、韓国語、スペイン語、フランス語、ドイツ語、ポルトガル語、イタリア語）
 
 ### Controls（操作方法）
 #### Keyboard（キーボード）
@@ -51,4 +51,4 @@
 - GPL v3 License - See the LICENSE file for details.（詳細はLICENSEファイルを参照）
 
 ### Author（作者）
-- sitarj
+- sitarj and lucy

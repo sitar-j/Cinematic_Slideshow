@@ -1,869 +1,2678 @@
 {
   "msg_intro": {
     "ja": "映画的なスライドショーを開始するには",
-    "en": "To start a cinematic slideshow"
+    "en": "To start a cinematic slideshow",
+    "zh-CN": "要开始电影般的幻灯片放映",
+    "zh-TW": "要開始電影般的投影片放映",
+    "ko": "영화적인 슬라이드쇼를 시작하려면",
+    "es": "Para iniciar una presentación cinematográfica",
+    "fr": "Pour démarrer un diaporama cinématographique",
+    "de": "Um eine filmische Diashow zu starten",
+    "pt": "Para iniciar uma apresentação cinematográfica",
+    "it": "Per avviare una presentazione cinematografica"
   },
   "msg_add_folder": {
     "ja": "画像が保存されているフォルダを追加してください",
-    "en": "please add a folder containing your images"
+    "en": "please add a folder containing your images",
+    "zh-CN": "请添加保存图片的文件夹",
+    "zh-TW": "請加入存放圖片的資料夾",
+    "ko": "이미지가 저장된 폴더를 추가해 주세요",
+    "es": "agregue una carpeta que contenga sus imágenes",
+    "fr": "ajoutez un dossier contenant vos images",
+    "de": "fügen Sie bitte einen Ordner mit Ihren Bildern hinzu",
+    "pt": "adicione uma pasta que contenha suas imagens",
+    "it": "aggiungi una cartella contenente le tue immagini"
   },
   "msg_how_to_open_settings": {
     "ja": "右クリック → 設定 から設定できます",
-    "en": "You can access settings via right-click → Settings"
+    "en": "You can access settings via right-click → Settings",
+    "zh-CN": "可通过右键单击 → 设置进行设置",
+    "zh-TW": "可從右鍵 → 設定進行設定",
+    "ko": "마우스 오른쪽 클릭 → 설정에서 설정할 수 있습니다",
+    "es": "Puede acceder a la configuración con clic derecho → Configuración",
+    "fr": "Accédez aux paramètres via clic droit → Paramètres",
+    "de": "Die Einstellungen öffnen Sie per Rechtsklick → Einstellungen",
+    "pt": "Você pode acessar as configurações com o botão direito → Configurações",
+    "it": "Puoi accedere alle impostazioni con il pulsante destro → Impostazioni"
   },
   "menu_next_image": {
     "ja": "次の画像",
-    "en": "Next Image"
+    "en": "Next Image",
+    "zh-CN": "下一张图片",
+    "zh-TW": "下一張圖片",
+    "ko": "다음 이미지",
+    "es": "Imagen siguiente",
+    "fr": "Image suivante",
+    "de": "Nächstes Bild",
+    "pt": "Próxima imagem",
+    "it": "Immagine successiva"
   },
   "menu_prev_image": {
     "ja": "前の画像",
-    "en": "Previous Image"
+    "en": "Previous Image",
+    "zh-CN": "上一张图片",
+    "zh-TW": "上一張圖片",
+    "ko": "이전 이미지",
+    "es": "Imagen anterior",
+    "fr": "Image précédente",
+    "de": "Vorheriges Bild",
+    "pt": "Imagem anterior",
+    "it": "Immagine precedente"
   },
   "menu_toggle_pause": {
     "ja": "一時停止/再開 (Space)",
-    "en": "Pause/Resume (Space)"
+    "en": "Pause/Resume (Space)",
+    "zh-CN": "暂停/继续 (Space)",
+    "zh-TW": "暫停/繼續 (Space)",
+    "ko": "일시 정지/계속 (Space)",
+    "es": "Pausar/Reanudar (Space)",
+    "fr": "Pause/Reprise (Espace)",
+    "de": "Pause/Fortsetzen (Leertaste)",
+    "pt": "Pausar/Retomar (Espaço)",
+    "it": "Pausa/Riprendi (Spazio)"
   },
   "menu_settings": {
     "ja": "設定",
-    "en": "Settings"
+    "en": "Settings",
+    "zh-CN": "设置",
+    "zh-TW": "設定",
+    "ko": "설정",
+    "es": "Configuración",
+    "fr": "Paramètres",
+    "de": "Einstellungen",
+    "pt": "Configurações",
+    "it": "Impostazioni"
   },
   "menu_open_in_explorer": {
     "ja": "エクスプローラーで開く",
-    "en": "Open in Explorer"
+    "en": "Open in Explorer",
+    "zh-CN": "在 Explorer 中打开",
+    "zh-TW": "在 Explorer 中開啟",
+    "ko": "Explorer에서 열기",
+    "es": "Abrir en Explorer",
+    "fr": "Ouvrir dans Explorer",
+    "de": "Im Explorer öffnen",
+    "pt": "Abrir no Explorer",
+    "it": "Apri in Explorer"
   },
   "menu_delete_image": {
     "ja": "この画像を削除",
-    "en": "Delete This Image"
+    "en": "Delete This Image",
+    "zh-CN": "删除这张图片",
+    "zh-TW": "刪除這張圖片",
+    "ko": "이 이미지 삭제",
+    "es": "Eliminar esta imagen",
+    "fr": "Supprimer cette image",
+    "de": "Dieses Bild löschen",
+    "pt": "Excluir esta imagem",
+    "it": "Elimina questa immagine"
   },
-    "menu_about": {
-  "ja": "バージョン情報",
-  "en": "About"
+  "menu_about": {
+    "ja": "バージョン情報",
+    "en": "About",
+    "zh-CN": "版本信息",
+    "zh-TW": "版本資訊",
+    "ko": "버전 정보",
+    "es": "Acerca de",
+    "fr": "À propos",
+    "de": "Über",
+    "pt": "Sobre",
+    "it": "Informazioni"
   },
   "menu_exit": {
     "ja": "終了 (Esc)",
-    "en": "Exit (Esc)"
+    "en": "Exit (Esc)",
+    "zh-CN": "退出 (Esc)",
+    "zh-TW": "結束 (Esc)",
+    "ko": "종료 (Esc)",
+    "es": "Salir (Esc)",
+    "fr": "Quitter (Échap)",
+    "de": "Beenden (Esc)",
+    "pt": "Sair (Esc)",
+    "it": "Esci (Esc)"
   },
   "title_warning": {
     "ja": "警告",
-    "en": "Warning"
+    "en": "Warning",
+    "zh-CN": "警告",
+    "zh-TW": "警告",
+    "ko": "경고",
+    "es": "Advertencia",
+    "fr": "Avertissement",
+    "de": "Warnung",
+    "pt": "Aviso",
+    "it": "Avviso"
   },
   "title_error": {
     "ja": "エラー",
-    "en": "Error"
+    "en": "Error",
+    "zh-CN": "错误",
+    "zh-TW": "錯誤",
+    "ko": "오류",
+    "es": "Error",
+    "fr": "Erreur",
+    "de": "Fehler",
+    "pt": "Erro",
+    "it": "Errore"
   },
   "title_confirm": {
     "ja": "確認",
-    "en": "Confirm"
+    "en": "Confirm",
+    "zh-CN": "确认",
+    "zh-TW": "確認",
+    "ko": "확인",
+    "es": "Confirmar",
+    "fr": "Confirmation",
+    "de": "Bestätigung",
+    "pt": "Confirmar",
+    "it": "Conferma"
   },
   "msg_file_not_found": {
     "ja": "ファイルが見つかりません\n既に削除または移動された可能性があります",
-    "en": "File not found\nIt may have been deleted or moved"
+    "en": "File not found\nIt may have been deleted or moved",
+    "zh-CN": "找不到文件\n该文件可能已被删除或移动",
+    "zh-TW": "找不到檔案\n該檔案可能已被刪除或移動",
+    "ko": "파일을 찾을 수 없습니다\n이미 삭제되었거나 이동되었을 수 있습니다",
+    "es": "Archivo no encontrado\nEs posible que se haya eliminado o movido",
+    "fr": "Fichier introuvable\nIl a peut-être été supprimé ou déplacé",
+    "de": "Datei nicht gefunden\nSie wurde möglicherweise gelöscht oder verschoben",
+    "pt": "Arquivo não encontrado\nEle pode ter sido excluído ou movido",
+    "it": "File non trovato\nPotrebbe essere stato eliminato o spostato"
   },
   "msg_explorer_open_failed": {
     "ja": "エクスプローラーを開けませんでした",
-    "en": "Failed to open Explorer"
+    "en": "Failed to open Explorer",
+    "zh-CN": "无法打开 Explorer",
+    "zh-TW": "無法開啟 Explorer",
+    "ko": "Explorer를 열 수 없었습니다",
+    "es": "No se pudo abrir Explorer",
+    "fr": "Impossible d'ouvrir Explorer",
+    "de": "Explorer konnte nicht geöffnet werden",
+    "pt": "Não foi possível abrir o Explorer",
+    "it": "Impossibile aprire Explorer"
   },
-   "title_delete_error": {
+  "title_delete_error": {
     "ja": "削除エラー",
-    "en": "Delete Error"
+    "en": "Delete Error",
+    "zh-CN": "删除错误",
+    "zh-TW": "刪除錯誤",
+    "ko": "삭제 오류",
+    "es": "Error al eliminar",
+    "fr": "Erreur de suppression",
+    "de": "Löschfehler",
+    "pt": "Erro ao excluir",
+    "it": "Errore di eliminazione"
   },
   "label_file_name": {
     "ja": "ファイル名",
-    "en": "File Name"
+    "en": "File Name",
+    "zh-CN": "文件名",
+    "zh-TW": "檔名",
+    "ko": "파일 이름",
+    "es": "Nombre de archivo",
+    "fr": "Nom du fichier",
+    "de": "Dateiname",
+    "pt": "Nome do arquivo",
+    "it": "Nome file"
   },
   "msg_confirm_delete_file": {
     "ja": "以下のファイルを完全に削除しますか？\n\nファイル名: {name}\nフルパス: {path}\n\nこの操作は元に戻せません",
-    "en": "Are you sure you want to permanently delete this file?\n\nFile name: {name}\nFull path: {path}\n\nThis action cannot be undone"
+    "en": "Are you sure you want to permanently delete this file?\n\nFile name: {name}\nFull path: {path}\n\nThis action cannot be undone",
+    "zh-CN": "确定要彻底删除以下文件吗？\n\n文件名: {name}\n完整路径: {path}\n\n此操作无法撤销",
+    "zh-TW": "確定要徹底刪除以下檔案嗎？\n\n檔名: {name}\n完整路徑: {path}\n\n此操作無法復原",
+    "ko": "다음 파일을 완전히 삭제하시겠습니까?\n\n파일 이름: {name}\n전체 경로: {path}\n\n이 작업은 되돌릴 수 없습니다",
+    "es": "¿Desea eliminar permanentemente este archivo?\n\nNombre de archivo: {name}\nRuta completa: {path}\n\nEsta acción no se puede deshacer",
+    "fr": "Voulez-vous vraiment supprimer définitivement ce fichier ?\n\nNom du fichier : {name}\nChemin complet : {path}\n\nCette action est irréversible",
+    "de": "Möchten Sie diese Datei wirklich endgültig löschen?\n\nDateiname: {name}\nVollständiger Pfad: {path}\n\nDiese Aktion kann nicht rückgängig gemacht werden",
+    "pt": "Tem certeza de que deseja excluir permanentemente este arquivo?\n\nNome do arquivo: {name}\nCaminho completo: {path}\n\nEsta ação não pode ser desfeita",
+    "it": "Vuoi davvero eliminare definitivamente questo file?\n\nNome file: {name}\nPercorso completo: {path}\n\nQuesta azione non può essere annullata"
   },
   "msg_delete_failed": {
     "ja": "ファイルの削除に失敗しました",
-    "en": "Failed to delete file"
+    "en": "Failed to delete file",
+    "zh-CN": "删除文件失败",
+    "zh-TW": "刪除檔案失敗",
+    "ko": "파일 삭제에 실패했습니다",
+    "es": "No se pudo eliminar el archivo",
+    "fr": "Échec de la suppression du fichier",
+    "de": "Datei konnte nicht gelöscht werden",
+    "pt": "Não foi possível excluir o arquivo",
+    "it": "Impossibile eliminare il file"
   },
   "msg_no_images_found": {
     "ja": "画像が見つかりませんでした",
-    "en": "No images found"
+    "en": "No images found",
+    "zh-CN": "未找到图片",
+    "zh-TW": "找不到圖片",
+    "ko": "이미지를 찾을 수 없었습니다",
+    "es": "No se encontraron imágenes",
+    "fr": "Aucune image trouvée",
+    "de": "Keine Bilder gefunden",
+    "pt": "Nenhuma imagem encontrada",
+    "it": "Nessuna immagine trovata"
   },
   "msg_loading_complete": {
     "ja": "読み込み完了",
-    "en": "Loading complete"
+    "en": "Loading complete",
+    "zh-CN": "加载完成",
+    "zh-TW": "載入完成",
+    "ko": "불러오기 완료",
+    "es": "Carga completada",
+    "fr": "Chargement terminé",
+    "de": "Laden abgeschlossen",
+    "pt": "Carregamento concluído",
+    "it": "Caricamento completato"
   },
   "msg_no_images": {
     "ja": "画像がありません",
-    "en": "No images available"
+    "en": "No images available",
+    "zh-CN": "没有图片",
+    "zh-TW": "沒有圖片",
+    "ko": "이미지가 없습니다",
+    "es": "No hay imágenes",
+    "fr": "Aucune image disponible",
+    "de": "Keine Bilder verfügbar",
+    "pt": "Nenhuma imagem disponível",
+    "it": "Nessuna immagine disponibile"
   },
   "msg_index_error": {
     "ja": "画像インデックスエラー",
-    "en": "Image index error"
+    "en": "Image index error",
+    "zh-CN": "图片索引错误",
+    "zh-TW": "圖片索引錯誤",
+    "ko": "이미지 인덱스 오류",
+    "es": "Error de índice de imagen",
+    "fr": "Erreur d'index d'image",
+    "de": "Bildindexfehler",
+    "pt": "Erro de índice de imagem",
+    "it": "Errore di indice dell'immagine"
   },
   "msg_no_display_images": {
     "ja": "表示可能な画像がありません",
-    "en": "No displayable images"
+    "en": "No displayable images",
+    "zh-CN": "没有可显示的图片",
+    "zh-TW": "沒有可顯示的圖片",
+    "ko": "표시할 수 있는 이미지가 없습니다",
+    "es": "No hay imágenes para mostrar",
+    "fr": "Aucune image affichable",
+    "de": "Keine anzeigbaren Bilder",
+    "pt": "Nenhuma imagem exibível",
+    "it": "Nessuna immagine visualizzabile"
   },
   "msg_invalid_pixmap_warning": {
     "ja": "警告: 無効なpixmapが渡されました",
-    "en": "Warning: invalid pixmap received"
+    "en": "Warning: invalid pixmap received",
+    "zh-CN": "警告：传入了无效的 pixmap",
+    "zh-TW": "警告：傳入了無效的 pixmap",
+    "ko": "경고: 잘못된 pixmap이 전달되었습니다",
+    "es": "Advertencia: se recibió un pixmap no válido",
+    "fr": "Avertissement : pixmap non valide reçu",
+    "de": "Warnung: Ungültiges pixmap empfangen",
+    "pt": "Aviso: pixmap inválido recebido",
+    "it": "Avviso: pixmap non valida ricevuta"
   },
   "title_about": {
     "ja": "Cinematic Slideshowについて",
-    "en": "About Cinematic Slideshow"
+    "en": "About Cinematic Slideshow",
+    "zh-CN": "关于 Cinematic Slideshow",
+    "zh-TW": "關於 Cinematic Slideshow",
+    "ko": "Cinematic Slideshow 정보",
+    "es": "Acerca de Cinematic Slideshow",
+    "fr": "À propos de Cinematic Slideshow",
+    "de": "Über Cinematic Slideshow",
+    "pt": "Sobre o Cinematic Slideshow",
+    "it": "Informazioni su Cinematic Slideshow"
   },
-"label_developer": {
-  "ja": "開発者:",
-  "en": "Developer:"
-},
-"label_open_source": {
-  "ja": "オープンソース・フリーウェア",
-  "en": "Open-source freeware"
-},
-"msg_about_footer": {
-  "ja": "個人・商用利用可能（GPL v3準拠）\n改変・再配布も自由です\n© 2026 All rights reserved",
-  "en": "Free for personal and commercial use (GPL v3)\nModification and redistribution allowed\n© 2026 All rights reserved"
-},
+  "label_developer": {
+    "ja": "開発者:",
+    "en": "Developer:",
+    "zh-CN": "开发者:",
+    "zh-TW": "開發者:",
+    "ko": "개발자:",
+    "es": "Desarrollador:",
+    "fr": "Développeur :",
+    "de": "Entwickler:",
+    "pt": "Desenvolvedor:",
+    "it": "Sviluppatore:"
+  },
+  "label_open_source": {
+    "ja": "オープンソース・フリーウェア",
+    "en": "Open-source freeware",
+    "zh-CN": "开源免费软件",
+    "zh-TW": "開放原始碼免費軟體",
+    "ko": "오픈 소스 프리웨어",
+    "es": "Freeware de código abierto",
+    "fr": "Logiciel gratuit et open source",
+    "de": "Open-Source-Freeware",
+    "pt": "Freeware de código aberto",
+    "it": "Freeware open source"
+  },
+  "msg_about_footer": {
+    "ja": "個人・商用利用可能（GPL v3準拠）\n改変・再配布も自由です\n© 2026 All rights reserved",
+    "en": "Free for personal and commercial use (GPL v3)\nModification and redistribution allowed\n© 2026 All rights reserved",
+    "zh-CN": "可用于个人和商业用途（遵循 GPL v3）\n可自由修改和再分发\n© 2026 All rights reserved",
+    "zh-TW": "可供個人與商業使用（遵循 GPL v3）\n可自由修改與再散布\n© 2026 All rights reserved",
+    "ko": "개인·상업적 이용 가능(GPL v3 준수)\n수정 및 재배포도 자유롭게 할 수 있습니다\n© 2026 All rights reserved",
+    "es": "Uso personal y comercial permitido (GPL v3)\nModificación y redistribución libres\n© 2026 All rights reserved",
+    "fr": "Libre pour un usage personnel et commercial (GPL v3)\nModification et redistribution autorisées\n© 2026 Tous droits réservés",
+    "de": "Frei für private und kommerzielle Nutzung (GPL v3)\nÄnderung und Weitergabe erlaubt\n© 2026 Alle Rechte vorbehalten",
+    "pt": "Uso pessoal e comercial permitido (GPL v3)\nModificação e redistribuição permitidas\n© 2026 Todos os direitos reservados",
+    "it": "Uso personale e commerciale consentito (GPL v3)\nModifica e redistribuzione consentite\n© 2026 Tutti i diritti riservati"
+  },
   "msg_disclaimer": {
     "ja": "⚠️ 免責事項:\n本ソフトウェアは「現状のまま」提供され、動作保証はありません\n使用によって生じたいかなる損害も作者は責任を負いません\n画像ファイルの取り扱いには十分ご注意ください\nご利用は自己責任でお願いします",
-    "en": "⚠️ Disclaimer:\nThis software is provided as-is without warranty\nThe author is not liable for any damages\nPlease handle image files with care\nUse at your own risk"
+    "en": "⚠️ Disclaimer:\nThis software is provided as-is without warranty\nThe author is not liable for any damages\nPlease handle image files with care\nUse at your own risk",
+    "zh-CN": "⚠️ 免责声明:\n本软件按“现状”提供，不保证正常运行\n作者对使用本软件造成的任何损害不承担责任\n请谨慎处理图片文件\n使用风险自负",
+    "zh-TW": "⚠️ 免責聲明:\n本軟體以「現況」提供，不保證能正常運作\n作者對使用本軟體造成的任何損害概不負責\n請謹慎處理圖片檔案\n使用風險請自行承擔",
+    "ko": "⚠️ 면책 조항:\n본 소프트웨어는 '있는 그대로' 제공되며 작동을 보장하지 않습니다\n사용으로 발생한 어떤 손해에 대해서도 작성자는 책임지지 않습니다\n이미지 파일 취급에 충분히 주의해 주세요\n사용에 따른 책임은 사용자 본인에게 있습니다",
+    "es": "⚠️ Aviso legal:\nEste software se proporciona «tal cual», sin garantía de funcionamiento\nEl autor no se hace responsable de ningún daño derivado de su uso\nTenga cuidado al manejar los archivos de imagen\nÚselo bajo su propia responsabilidad",
+    "fr": "⚠️ Avertissement :\nCe logiciel est fourni « en l'état », sans garantie\nL'auteur n'est pas responsable des dommages éventuels\nManipulez les fichiers image avec soin\nUtilisation à vos risques et périls",
+    "de": "⚠️ Haftungsausschluss:\nDiese Software wird ohne Gewährleistung „wie besehen“ bereitgestellt\nDer Autor haftet nicht für Schäden\nBitte gehen Sie sorgfältig mit Bilddateien um\nNutzung auf eigene Gefahr",
+    "pt": "⚠️ Isenção de responsabilidade:\nEste software é fornecido \"como está\", sem garantia\nO autor não se responsabiliza por quaisquer danos\nManuseie os arquivos de imagem com cuidado\nUse por sua conta e risco",
+    "it": "⚠️ Esclusione di responsabilità:\nQuesto software è fornito \"così com'è\", senza garanzia\nL'autore non è responsabile di eventuali danni\nGestisci i file immagine con cura\nUsalo a tuo rischio"
   },
   "title_profile_settings": {
     "ja": "Cinematic Slideshow - プロファイル設定",
-    "en": "Cinematic Slideshow - Profile Settings"
+    "en": "Cinematic Slideshow - Profile Settings",
+    "zh-CN": "Cinematic Slideshow - 配置文件设置",
+    "zh-TW": "Cinematic Slideshow - 設定檔設定",
+    "ko": "Cinematic Slideshow - 프로필 설정",
+    "es": "Cinematic Slideshow - Configuración de perfiles",
+    "fr": "Cinematic Slideshow - Paramètres du profil",
+    "de": "Cinematic Slideshow - Profileinstellungen",
+    "pt": "Cinematic Slideshow - Configurações de perfil",
+    "it": "Cinematic Slideshow - Impostazioni profilo"
   },
   "btn_profile_new": {
     "ja": "新規作成",
-    "en": "New"
+    "en": "New",
+    "zh-CN": "新建",
+    "zh-TW": "新增",
+    "ko": "신규",
+    "es": "Nuevo",
+    "fr": "Nouveau",
+    "de": "Neu",
+    "pt": "Novo",
+    "it": "Nuovo"
   },
   "btn_profile_save": {
     "ja": "保存",
-    "en": "Save"
+    "en": "Save",
+    "zh-CN": "保存",
+    "zh-TW": "儲存",
+    "ko": "저장",
+    "es": "Guardar",
+    "fr": "Sauver",
+    "de": "Speichern",
+    "pt": "Salvar",
+    "it": "Salva"
   },
   "btn_profile_rename": {
     "ja": "名前変更",
-    "en": "Rename"
+    "en": "Rename",
+    "zh-CN": "重命名",
+    "zh-TW": "重新命名",
+    "ko": "이름 변경",
+    "es": "Renombrar",
+    "fr": "Renommer",
+    "de": "Umbenennen",
+    "pt": "Renomear",
+    "it": "Rinomina"
   },
   "btn_profile_duplicate": {
     "ja": "複製",
-    "en": "Duplicate"
+    "en": "Duplicate",
+    "zh-CN": "复制",
+    "zh-TW": "複製",
+    "ko": "복제",
+    "es": "Duplicar",
+    "fr": "Copier",
+    "de": "Kopieren",
+    "pt": "Duplicar",
+    "it": "Duplica"
   },
   "btn_profile_delete": {
     "ja": "削除",
-    "en": "Delete"
+    "en": "Delete",
+    "zh-CN": "删除",
+    "zh-TW": "刪除",
+    "ko": "삭제",
+    "es": "Eliminar",
+    "fr": "Supprimer",
+    "de": "Löschen",
+    "pt": "Excluir",
+    "it": "Elimina"
   },
-    "btn_add": {
+  "btn_add": {
     "ja": "追加",
-    "en": "Add"
+    "en": "Add",
+    "zh-CN": "添加",
+    "zh-TW": "加入",
+    "ko": "추가",
+    "es": "Agregar",
+    "fr": "Ajouter",
+    "de": "Hinzufügen",
+    "pt": "Adicionar",
+    "it": "Aggiungi"
   },
   "group_profile_management": {
-  "ja": "プロファイル管理",
-  "en": "Profile Management"
+    "ja": "プロファイル管理",
+    "en": "Profile Management",
+    "zh-CN": "配置文件管理",
+    "zh-TW": "設定檔管理",
+    "ko": "프로필 관리",
+    "es": "Administración de perfiles",
+    "fr": "Gestion des profils",
+    "de": "Profilverwaltung",
+    "pt": "Gerenciamento de perfis",
+    "it": "Gestione profili"
   },
   "chk_include_subfolders": {
     "ja": "サブフォルダを含める",
-    "en": "Include subfolders"
+    "en": "Include subfolders",
+    "zh-CN": "包含子文件夹",
+    "zh-TW": "包含子資料夾",
+    "ko": "하위 폴더 포함",
+    "es": "Incluir subcarpetas",
+    "fr": "Inclure les sous-dossiers",
+    "de": "Unterordner einbeziehen",
+    "pt": "Incluir subpastas",
+    "it": "Includi sottocartelle"
+  },
+  "chk_recursive_all": {
+    "ja": "一括変更",
+    "en": "Apply to all",
+    "zh-CN": "全部更改",
+    "zh-TW": "全部變更",
+    "ko": "모두 변경",
+    "es": "Aplicar a todo",
+    "fr": "Appliquer à tous",
+    "de": "Alle ändern",
+    "pt": "Aplicar a todas",
+    "it": "Applica a tutte"
   },
   "mode_fullscreen": {
     "ja": "全画面",
-    "en": "Fullscreen"
-  },  "mode_window": {
+    "en": "Fullscreen",
+    "zh-CN": "全屏",
+    "zh-TW": "全螢幕",
+    "ko": "전체 화면",
+    "es": "Pantalla completa",
+    "fr": "Plein écran",
+    "de": "Vollbild",
+    "pt": "Tela inteira",
+    "it": "Schermo intero"
+  },
+  "mode_window": {
     "ja": "ウィンドウ",
-    "en": "Window"
+    "en": "Window",
+    "zh-CN": "窗口",
+    "zh-TW": "視窗",
+    "ko": "창",
+    "es": "Ventana",
+    "fr": "Fenêtre",
+    "de": "Fenster",
+    "pt": "Janela",
+    "it": "Finestra"
   },
   "btn_apply_current_size": {
     "ja": "現在サイズを適用",
-    "en": "Apply Current Size"
+    "en": "Apply Current Size",
+    "zh-CN": "应用当前大小",
+    "zh-TW": "套用目前大小",
+    "ko": "현재 크기 적용",
+    "es": "Tamaño actual",
+    "fr": "Taille actuelle",
+    "de": "Aktuelle Größe",
+    "pt": "Aplicar tamanho atual",
+    "it": "Applica dimensione attuale"
   },
   "chk_window_resizable": {
     "ja": "ウィンドウサイズの変更を許可",
-    "en": "Allow window resizing"
+    "en": "Allow window resizing",
+    "zh-CN": "允许调整窗口大小",
+    "zh-TW": "允許調整視窗大小",
+    "ko": "창 크기 변경 허용",
+    "es": "Permitir cambiar el tamaño de la ventana",
+    "fr": "Fenêtre redimensionnable",
+    "de": "Fenstergröße änderbar",
+    "pt": "Permitir redimensionar a janela",
+    "it": "Consenti il ridimensionamento della finestra"
   },
   "order_name": {
     "ja": "名前順",
-    "en": "By name"
+    "en": "By name",
+    "zh-CN": "按名称",
+    "zh-TW": "依名稱",
+    "ko": "이름순",
+    "es": "Por nombre",
+    "fr": "Par nom",
+    "de": "Nach Name",
+    "pt": "Por nome",
+    "it": "Per nome"
   },
   "order_random": {
     "ja": "ランダム再生",
-    "en": "Random"
+    "en": "Random",
+    "zh-CN": "随机播放",
+    "zh-TW": "隨機播放",
+    "ko": "무작위 재생",
+    "es": "Aleatorio",
+    "fr": "Aléatoire",
+    "de": "Zufällig",
+    "pt": "Aleatória",
+    "it": "Casuale"
   },
   "layer_front": {
     "ja": "最前面",
-    "en": "Always on top"
+    "en": "Always on top",
+    "zh-CN": "始终置顶",
+    "zh-TW": "永遠在最上層",
+    "ko": "항상 맨 앞",
+    "es": "Siempre visible",
+    "fr": "Premier plan",
+    "de": "Vordergrund",
+    "pt": "Sempre na frente",
+    "it": "Sempre in primo piano"
   },
   "layer_back": {
     "ja": "最背面",
-    "en": "Send to back"
+    "en": "Send to back",
+    "zh-CN": "置于最底层",
+    "zh-TW": "置於最下層",
+    "ko": "맨 뒤",
+    "es": "Enviar al fondo",
+    "fr": "Arrière-plan",
+    "de": "Hintergrund",
+    "pt": "Enviar para trás",
+    "it": "Invia in secondo piano"
   },
   "fit_cover": {
     "ja": "パン＆スキャン",
-    "en": "Crop to fill"
+    "en": "Crop to fill",
+    "zh-CN": "裁剪填充",
+    "zh-TW": "裁切填滿",
+    "ko": "팬 앤 스캔",
+    "es": "Recortar",
+    "fr": "Rogner et remplir",
+    "de": "Zuschneiden",
+    "pt": "Preencher (cortar)",
+    "it": "Riempi (ritaglia)"
   },
   "fit_contain": {
     "ja": "レターボックス",
-    "en": "Fit inside"
+    "en": "Fit inside",
+    "zh-CN": "完整显示",
+    "zh-TW": "完整顯示",
+    "ko": "레터박스",
+    "es": "Ajustar",
+    "fr": "Ajuster",
+    "de": "Einpassen",
+    "pt": "Caber na tela",
+    "it": "Adatta allo schermo"
   },
   "chk_show_filename": {
     "ja": "表示",
-    "en": "Show"
+    "en": "Show",
+    "zh-CN": "显示",
+    "zh-TW": "顯示",
+    "ko": "표시",
+    "es": "Mostrar",
+    "fr": "Afficher",
+    "de": "Anzeigen",
+    "pt": "Mostrar",
+    "it": "Mostra"
   },
   "pos_vertical_top": {
     "ja": "上",
-    "en": "Top"
+    "en": "Top",
+    "zh-CN": "上",
+    "zh-TW": "上",
+    "ko": "위",
+    "es": "Arriba",
+    "fr": "Haut",
+    "de": "Oben",
+    "pt": "Superior",
+    "it": "Alto"
   },
   "pos_vertical_bottom": {
     "ja": "下",
-    "en": "Bottom"
+    "en": "Bottom",
+    "zh-CN": "下",
+    "zh-TW": "下",
+    "ko": "아래",
+    "es": "Abajo",
+    "fr": "Bas",
+    "de": "Unten",
+    "pt": "Inferior",
+    "it": "Basso"
   },
   "pos_horizontal_left": {
     "ja": "左",
-    "en": "Left"
+    "en": "Left",
+    "zh-CN": "左",
+    "zh-TW": "左",
+    "ko": "왼쪽",
+    "es": "Izquierda",
+    "fr": "Gauche",
+    "de": "Links",
+    "pt": "Esquerda",
+    "it": "Sinistra"
   },
   "pos_horizontal_center": {
     "ja": "中央",
-    "en": "Center"
+    "en": "Center",
+    "zh-CN": "居中",
+    "zh-TW": "置中",
+    "ko": "가운데",
+    "es": "Centro",
+    "fr": "Centre",
+    "de": "Mitte",
+    "pt": "Centro",
+    "it": "Centro"
   },
   "pos_horizontal_right": {
     "ja": "右",
-    "en": "Right"
+    "en": "Right",
+    "zh-CN": "右",
+    "zh-TW": "右",
+    "ko": "오른쪽",
+    "es": "Derecha",
+    "fr": "Droite",
+    "de": "Rechts",
+    "pt": "Direita",
+    "it": "Destra"
   },
-   "btn_font": {
+  "btn_font": {
     "ja": "フォント...",
-    "en": "Font..."
+    "en": "Font...",
+    "zh-CN": "字体...",
+    "zh-TW": "字型...",
+    "ko": "글꼴...",
+    "es": "Fuente...",
+    "fr": "Police...",
+    "de": "Schrift...",
+    "pt": "Fonte...",
+    "it": "Carattere..."
   },
   "effect_crossfade": {
     "ja": "クロスフェード",
-    "en": "Crossfade"
+    "en": "Crossfade",
+    "zh-CN": "交叉淡化",
+    "zh-TW": "交叉淡化",
+    "ko": "크로스페이드",
+    "es": "Fundido cruzado",
+    "fr": "Fondu enchaîné",
+    "de": "Überblendung",
+    "pt": "Dissolução cruzada",
+    "it": "Dissolvenza incrociata"
   },
   "effect_slide": {
     "ja": "スライド",
-    "en": "Slide"
+    "en": "Slide",
+    "zh-CN": "滑动",
+    "zh-TW": "滑動",
+    "ko": "슬라이드",
+    "es": "Deslizamiento",
+    "fr": "Glissement",
+    "de": "Schieben",
+    "pt": "Deslizamento",
+    "it": "Scorrimento"
   },
   "effect_zoom": {
     "ja": "ズーム",
-    "en": "Zoom"
+    "en": "Zoom",
+    "zh-CN": "缩放",
+    "zh-TW": "縮放",
+    "ko": "확대/축소",
+    "es": "Zoom",
+    "fr": "Zoom",
+    "de": "Zoom",
+    "pt": "Zoom",
+    "it": "Zoom"
   },
   "effect_wipe": {
     "ja": "ワイプ",
-    "en": "Wipe"
+    "en": "Wipe",
+    "zh-CN": "擦除",
+    "zh-TW": "擦除",
+    "ko": "와이프",
+    "es": "Barrido",
+    "fr": "Balayage",
+    "de": "Wischen",
+    "pt": "Varredura",
+    "it": "Tendina"
   },
   "effect_fade_to_black": {
     "ja": "フェード・トゥ・ブラック",
-    "en": "Fade to Black"
+    "en": "Fade to Black",
+    "zh-CN": "淡出至黑屏",
+    "zh-TW": "淡出至黑畫面",
+    "ko": "페이드 투 블랙",
+    "es": "Fundido a negro",
+    "fr": "Fondu au noir",
+    "de": "Schwarzblende",
+    "pt": "Fade para preto",
+    "it": "Dissolvenza al nero"
   },
   "effect_order_sequential": {
     "ja": "順番",
-    "en": "Sequential"
+    "en": "Sequential",
+    "zh-CN": "按顺序",
+    "zh-TW": "依序",
+    "ko": "순서대로",
+    "es": "Secuencial",
+    "fr": "Séquentiel",
+    "de": "Geordnet",
+    "pt": "Sequencial",
+    "it": "Sequenziale"
   },
   "effect_order_random": {
     "ja": "ランダム",
-    "en": "Random"
+    "en": "Random",
+    "zh-CN": "随机",
+    "zh-TW": "隨機",
+    "ko": "무작위",
+    "es": "Aleatorio",
+    "fr": "Aléatoire",
+    "de": "Zufällig",
+    "pt": "Aleatória",
+    "it": "Casuale"
   },
   "effect_ken_burns": {
     "ja": "Ken Burns効果",
-    "en": "Ken Burns Effect"
+    "en": "Ken Burns Effect",
+    "zh-CN": "Ken Burns 效果",
+    "zh-TW": "Ken Burns 特效",
+    "ko": "Ken Burns 효과",
+    "es": "Efecto Ken Burns",
+    "fr": "Effet Ken Burns",
+    "de": "Ken Burns-Effekt",
+    "pt": "Efeito Ken Burns",
+    "it": "Effetto Ken Burns"
   },
   "label_shortcut_create": {
     "ja": "現在のプロファイルで起動するショートカット",
-    "en": "Shortcut to launch with current profile"
+    "en": "Shortcut to launch with current profile",
+    "zh-CN": "以当前配置文件启动的快捷方式",
+    "zh-TW": "以目前設定檔啟動的捷徑",
+    "ko": "현재 프로필로 실행하는 바로 가기",
+    "es": "Acceso directo para iniciar con el perfil actual",
+    "fr": "Raccourci pour le profil actuel",
+    "de": "Verknüpfung für aktuelles Profil",
+    "pt": "Atalho para iniciar com o perfil atual",
+    "it": "Collegamento per l'avvio con il profilo attuale"
   },
   "btn_create_shortcut": {
     "ja": "作成",
-    "en": "Create"
+    "en": "Create",
+    "zh-CN": "创建",
+    "zh-TW": "建立",
+    "ko": "만들기",
+    "es": "Crear",
+    "fr": "Créer",
+    "de": "Erstellen",
+    "pt": "Criar",
+    "it": "Crea"
   },
   "label_backup_restore": {
     "ja": "プロファイルのバックアップ・リストア",
-    "en": "Profile backup and restore"
+    "en": "Profile backup and restore",
+    "zh-CN": "配置文件的备份与还原",
+    "zh-TW": "設定檔的備份與還原",
+    "ko": "프로필 백업·복원",
+    "es": "Copia de seguridad y restauración de perfiles",
+    "fr": "Sauvegarde/restauration des profils",
+    "de": "Sicherung und Wiederherstellung",
+    "pt": "Backup e restauração de perfis",
+    "it": "Backup e ripristino dei profili"
   },
   "btn_backup": {
     "ja": "バックアップ",
-    "en": "Backup"
+    "en": "Backup",
+    "zh-CN": "备份",
+    "zh-TW": "備份",
+    "ko": "백업",
+    "es": "Respaldo",
+    "fr": "Sauvegarde",
+    "de": "Sichern",
+    "pt": "Backup",
+    "it": "Backup"
   },
   "btn_restore": {
     "ja": "リストア",
-    "en": "Restore"
+    "en": "Restore",
+    "zh-CN": "还原",
+    "zh-TW": "還原",
+    "ko": "복원",
+    "es": "Restaurar",
+    "fr": "Restaurer",
+    "de": "Wiederherstellen",
+    "pt": "Restaurar",
+    "it": "Ripristina"
   },
   "btn_about": {
     "ja": "ソフトウェア情報 ℹ️",
-    "en": "About ℹ️"
+    "en": "About ℹ️",
+    "zh-CN": "软件信息 ℹ️",
+    "zh-TW": "軟體資訊 ℹ️",
+    "ko": "소프트웨어 정보 ℹ️",
+    "es": "Acerca de ℹ️",
+    "fr": "À propos ℹ️",
+    "de": "Über ℹ️",
+    "pt": "Sobre ℹ️",
+    "it": "Informazioni ℹ️"
   },
   "label_language": {
     "ja": "Language:",
-    "en": "Language:"
+    "en": "Language:",
+    "zh-CN": "Language:",
+    "zh-TW": "Language:",
+    "ko": "Language:",
+    "es": "Language:",
+    "fr": "Language:",
+    "de": "Language:",
+    "pt": "Language:",
+    "it": "Language:"
   },
   "title_info": {
     "ja": "情報",
-    "en": "Information"
+    "en": "Information",
+    "zh-CN": "信息",
+    "zh-TW": "資訊",
+    "ko": "정보",
+    "es": "Información",
+    "fr": "Information",
+    "de": "Information",
+    "pt": "Informações",
+    "it": "Informazioni"
   },
   "msg_language_changed_restart": {
     "ja": "言語設定を変更しました\n適用後に再起動すると反映されます",
-    "en": "Language setting changed.\nRestart after applying changes to take effect."
+    "en": "Language setting changed.\nRestart after applying changes to take effect.",
+    "zh-CN": "已更改语言设置\n应用更改后重新启动即可生效",
+    "zh-TW": "已變更語言設定\n套用後重新啟動即可生效",
+    "ko": "언어 설정을 변경했습니다\n적용한 뒤 다시 시작하면 반영됩니다",
+    "es": "Se cambió la configuración de idioma\nReinicie después de aplicar los cambios para que surtan efecto",
+    "fr": "Langue modifiée.\nAppliquez les changements, puis redémarrez pour qu'elle prenne effet.",
+    "de": "Sprache geändert.\nStarten Sie nach dem Übernehmen neu, damit sie wirksam wird.",
+    "pt": "O idioma foi alterado.\nReinicie após aplicar as alterações para que tenham efeito.",
+    "it": "Impostazione della lingua modificata.\nRiavvia dopo aver applicato le modifiche per renderle effettive."
   },
   "btn_cancel": {
     "ja": "キャンセル",
-    "en": "Cancel"
+    "en": "Cancel",
+    "zh-CN": "取消",
+    "zh-TW": "取消",
+    "ko": "취소",
+    "es": "Cancelar",
+    "fr": "Annuler",
+    "de": "Abbrechen",
+    "pt": "Cancelar",
+    "it": "Annulla"
   },
   "btn_apply": {
     "ja": "適用",
-    "en": "Apply"
+    "en": "Apply",
+    "zh-CN": "应用",
+    "zh-TW": "套用",
+    "ko": "적용",
+    "es": "Aplicar",
+    "fr": "Appliquer",
+    "de": "Übernehmen",
+    "pt": "Aplicar",
+    "it": "Applica"
   },
   "group_profile": {
     "ja": "プロファイル",
-    "en": "Profile"
+    "en": "Profile",
+    "zh-CN": "配置文件",
+    "zh-TW": "設定檔",
+    "ko": "프로필",
+    "es": "Perfil",
+    "fr": "Profil",
+    "de": "Profil",
+    "pt": "Perfil",
+    "it": "Profilo"
   },
   "label_profile": {
     "ja": "プロファイル:",
-    "en": "Profile:"
+    "en": "Profile:",
+    "zh-CN": "配置文件:",
+    "zh-TW": "設定檔:",
+    "ko": "프로필:",
+    "es": "Perfil:",
+    "fr": "Profil :",
+    "de": "Profil:",
+    "pt": "Perfil:",
+    "it": "Profilo:"
   },
-   "group_folder": {
+  "group_folder": {
     "ja": "画像フォルダ",
-    "en": "Image Folder"
+    "en": "Image Folder",
+    "zh-CN": "图片文件夹",
+    "zh-TW": "圖片資料夾",
+    "ko": "이미지 폴더",
+    "es": "Carpeta de imágenes",
+    "fr": "Dossiers d'images",
+    "de": "Bildordner",
+    "pt": "Pasta de imagens",
+    "it": "Cartella immagini"
   },
   "group_display": {
     "ja": "表示設定",
-    "en": "Display Settings"
+    "en": "Display Settings",
+    "zh-CN": "显示设置",
+    "zh-TW": "顯示設定",
+    "ko": "표시 설정",
+    "es": "Configuración de pantalla",
+    "fr": "Affichage",
+    "de": "Anzeige",
+    "pt": "Configurações de exibição",
+    "it": "Impostazioni di visualizzazione"
   },
   "group_mode": {
     "ja": "モード",
-    "en": "Mode"
+    "en": "Mode",
+    "zh-CN": "模式",
+    "zh-TW": "模式",
+    "ko": "모드",
+    "es": "Modo",
+    "fr": "Mode",
+    "de": "Modus",
+    "pt": "Modo",
+    "it": "Modalità"
   },
   "label_monitor": {
     "ja": "実行モニター",
-    "en": "Monitor"
+    "en": "Monitor",
+    "zh-CN": "显示器",
+    "zh-TW": "螢幕",
+    "ko": "실행 모니터",
+    "es": "Monitor",
+    "fr": "Moniteur",
+    "de": "Monitor",
+    "pt": "Monitor",
+    "it": "Monitor"
   },
   "label_window_size": {
     "ja": "初期ウィンドウサイズ",
-    "en": "Initial Window Size"
+    "en": "Initial Window Size",
+    "zh-CN": "初始窗口大小",
+    "zh-TW": "初始視窗大小",
+    "ko": "초기 창 크기",
+    "es": "Tamaño inicial de la ventana",
+    "fr": "Taille initiale",
+    "de": "Anfangsgröße",
+    "pt": "Tamanho inicial da janela",
+    "it": "Dimensione iniziale della finestra"
   },
   "label_width": {
     "ja": "幅",
-    "en": "Width"
+    "en": "Width",
+    "zh-CN": "宽度",
+    "zh-TW": "寬度",
+    "ko": "너비",
+    "es": "Ancho",
+    "fr": "Largeur",
+    "de": "Breite",
+    "pt": "Largura",
+    "it": "Larghezza"
   },
   "label_height": {
     "ja": "高さ",
-    "en": "Height"
+    "en": "Height",
+    "zh-CN": "高度",
+    "zh-TW": "高度",
+    "ko": "높이",
+    "es": "Alto",
+    "fr": "Hauteur",
+    "de": "Höhe",
+    "pt": "Altura",
+    "it": "Altezza"
   },
   "group_order": {
     "ja": "再生順",
-    "en": "Playback Order"
+    "en": "Playback Order",
+    "zh-CN": "播放顺序",
+    "zh-TW": "播放順序",
+    "ko": "재생 순서",
+    "es": "Orden de reproducción",
+    "fr": "Ordre de lecture",
+    "de": "Reihenfolge",
+    "pt": "Ordem de reprodução",
+    "it": "Ordine di riproduzione"
   },
   "group_depth": {
     "ja": "深度",
-    "en": "Layer"
+    "en": "Layer",
+    "zh-CN": "层级",
+    "zh-TW": "圖層",
+    "ko": "깊이",
+    "es": "Capa",
+    "fr": "Plan",
+    "de": "Ebene",
+    "pt": "Camada",
+    "it": "Livello"
   },
   "group_fit": {
     "ja": "表示方法",
-    "en": "Fit Mode"
+    "en": "Fit Mode",
+    "zh-CN": "显示方式",
+    "zh-TW": "顯示方式",
+    "ko": "표시 방법",
+    "es": "Modo de ajuste",
+    "fr": "Ajustement",
+    "de": "Anpassung",
+    "pt": "Modo de ajuste",
+    "it": "Modalità di adattamento"
   },
   "label_display_time": {
     "ja": "表示時間",
-    "en": "Display Time"
+    "en": "Display Time",
+    "zh-CN": "显示时间",
+    "zh-TW": "顯示時間",
+    "ko": "표시 시간",
+    "es": "Tiempo de visualización",
+    "fr": "Durée d'affichage",
+    "de": "Anzeigedauer",
+    "pt": "Tempo de exibição",
+    "it": "Tempo di visualizzazione"
   },
   "unit_seconds": {
     "ja": "秒",
-    "en": "sec"
+    "en": "sec",
+    "zh-CN": "秒",
+    "zh-TW": "秒",
+    "ko": "초",
+    "es": "s",
+    "fr": "s",
+    "de": "Sek.",
+    "pt": "s",
+    "it": "s"
   },
   "group_filename": {
     "ja": "ファイル名",
-    "en": "Filename"
+    "en": "Filename",
+    "zh-CN": "文件名",
+    "zh-TW": "檔名",
+    "ko": "파일 이름",
+    "es": "Nombre de archivo",
+    "fr": "Nom du fichier",
+    "de": "Dateiname",
+    "pt": "Nome do arquivo",
+    "it": "Nome file"
   },
   "label_vertical": {
     "ja": "垂直",
-    "en": "Vertical"
+    "en": "Vertical",
+    "zh-CN": "垂直",
+    "zh-TW": "垂直",
+    "ko": "세로",
+    "es": "Vertical",
+    "fr": "Verticale",
+    "de": "Vertikal",
+    "pt": "Vertical",
+    "it": "Verticale"
   },
   "label_horizontal": {
     "ja": "水平",
-    "en": "Horizontal"
+    "en": "Horizontal",
+    "zh-CN": "水平",
+    "zh-TW": "水平",
+    "ko": "가로",
+    "es": "Horizontal",
+    "fr": "Horizontale",
+    "de": "Horizontal",
+    "pt": "Horizontal",
+    "it": "Orizzontale"
   },
   "label_adjustment": {
     "ja": "微調整",
-    "en": "Offset"
+    "en": "Offset",
+    "zh-CN": "微调",
+    "zh-TW": "微調",
+    "ko": "미세 조정",
+    "es": "Ajuste fino",
+    "fr": "Décalage",
+    "de": "Versatz",
+    "pt": "Ajuste fino",
+    "it": "Regolazione fine"
   },
   "group_effect": {
     "ja": "エフェクト設定",
-    "en": "Effects"
+    "en": "Effects",
+    "zh-CN": "效果设置",
+    "zh-TW": "特效設定",
+    "ko": "효과 설정",
+    "es": "Efectos",
+    "fr": "Effets",
+    "de": "Effekte",
+    "pt": "Efeitos",
+    "it": "Effetti"
   },
   "group_transition": {
     "ja": "切替時のエフェクト種別",
-    "en": "Transition Effects"
+    "en": "Transition Effects",
+    "zh-CN": "切换效果类型",
+    "zh-TW": "轉場特效類型",
+    "ko": "전환 효과 종류",
+    "es": "Efectos de transición",
+    "fr": "Effets de transition",
+    "de": "Übergangseffekte",
+    "pt": "Efeitos de transição",
+    "it": "Effetti di transizione"
   },
   "label_effect_order": {
     "ja": "適用順",
-    "en": "Order"
+    "en": "Order",
+    "zh-CN": "应用顺序",
+    "zh-TW": "套用順序",
+    "ko": "적용 순서",
+    "es": "Orden",
+    "fr": "Ordre",
+    "de": "Reihenfolge",
+    "pt": "Ordem",
+    "it": "Ordine"
   },
   "label_effect_time": {
     "ja": "切替時のエフェクト時間 (秒)",
-    "en": "Transition Duration (sec)"
+    "en": "Transition Duration (sec)",
+    "zh-CN": "切换效果时间 (秒)",
+    "zh-TW": "轉場特效時間 (秒)",
+    "ko": "전환 효과 시간 (초)",
+    "es": "Duración de la transición (s)",
+    "fr": "Durée de transition (s)",
+    "de": "Übergangsdauer (Sek.)",
+    "pt": "Duração da transição (s)",
+    "it": "Durata della transizione (s)"
   },
   "group_image_effect": {
     "ja": "表示エフェクト",
-    "en": "Image Effects"
+    "en": "Image Effects",
+    "zh-CN": "显示效果",
+    "zh-TW": "顯示特效",
+    "ko": "표시 효과",
+    "es": "Efectos de imagen",
+    "fr": "Effets d'image",
+    "de": "Bildeffekte",
+    "pt": "Efeitos de imagem",
+    "it": "Effetti immagine"
   },
   "label_strength": {
     "ja": "強度",
-    "en": "Strength"
+    "en": "Strength",
+    "zh-CN": "强度",
+    "zh-TW": "強度",
+    "ko": "강도",
+    "es": "Intensidad",
+    "fr": "Intensité",
+    "de": "Stärke",
+    "pt": "Intensidade",
+    "it": "Intensità"
   },
-   "tooltip_profile_select": {
+  "tooltip_profile_select": {
     "ja": "使用するプロファイルを選択します",
-    "en": "Select a profile to use"
+    "en": "Select a profile to use",
+    "zh-CN": "选择要使用的配置文件",
+    "zh-TW": "選取要使用的設定檔",
+    "ko": "사용할 프로필을 선택합니다",
+    "es": "Seleccione un perfil para usar",
+    "fr": "Sélectionner un profil à utiliser",
+    "de": "Zu verwendendes Profil auswählen",
+    "pt": "Selecione um perfil para usar",
+    "it": "Seleziona un profilo da usare"
   },
   "tooltip_profile_new": {
     "ja": "新しいプロファイルを作成します",
-    "en": "Create a new profile"
+    "en": "Create a new profile",
+    "zh-CN": "创建新的配置文件",
+    "zh-TW": "建立新的設定檔",
+    "ko": "새 프로필을 만듭니다",
+    "es": "Crear un perfil nuevo",
+    "fr": "Créer un nouveau profil",
+    "de": "Neues Profil erstellen",
+    "pt": "Criar um novo perfil",
+    "it": "Crea un nuovo profilo"
   },
   "tooltip_profile_save": {
     "ja": "現在の設定をプロファイルに保存します",
-    "en": "Save current settings to profile"
+    "en": "Save current settings to profile",
+    "zh-CN": "将当前设置保存到配置文件",
+    "zh-TW": "將目前設定儲存到設定檔",
+    "ko": "현재 설정을 프로필에 저장합니다",
+    "es": "Guardar la configuración actual en el perfil",
+    "fr": "Enregistrer les paramètres actuels dans le profil",
+    "de": "Aktuelle Einstellungen im Profil speichern",
+    "pt": "Salvar as configurações atuais no perfil",
+    "it": "Salva le impostazioni attuali nel profilo"
   },
   "tooltip_profile_rename": {
     "ja": "選択中のプロファイル名を変更します",
-    "en": "Rename selected profile"
+    "en": "Rename selected profile",
+    "zh-CN": "重命名所选配置文件",
+    "zh-TW": "重新命名所選的設定檔",
+    "ko": "선택한 프로필의 이름을 변경합니다",
+    "es": "Renombrar el perfil seleccionado",
+    "fr": "Renommer le profil sélectionné",
+    "de": "Ausgewähltes Profil umbenennen",
+    "pt": "Renomear o perfil selecionado",
+    "it": "Rinomina il profilo selezionato"
   },
   "tooltip_profile_duplicate": {
     "ja": "選択中のプロファイルを複製します",
-    "en": "Duplicate selected profile"
+    "en": "Duplicate selected profile",
+    "zh-CN": "复制所选配置文件",
+    "zh-TW": "複製所選的設定檔",
+    "ko": "선택한 프로필을 복제합니다",
+    "es": "Duplicar el perfil seleccionado",
+    "fr": "Dupliquer le profil sélectionné",
+    "de": "Ausgewähltes Profil duplizieren",
+    "pt": "Duplicar o perfil selecionado",
+    "it": "Duplica il profilo selezionato"
   },
-    "tooltip_profile_remove": {
+  "tooltip_profile_remove": {
     "ja": "選択中のプロファイルを削除します\n（Defaultプロファイルは削除できません）",
-    "en": "Delete selected profile\n(Default profile cannot be deleted)"
+    "en": "Delete selected profile\n(Default profile cannot be deleted)",
+    "zh-CN": "删除所选配置文件\n（Default 配置文件无法删除）",
+    "zh-TW": "刪除所選的設定檔\n（Default 設定檔無法刪除）",
+    "ko": "선택한 프로필을 삭제합니다\n(Default 프로필은 삭제할 수 없습니다)",
+    "es": "Eliminar el perfil seleccionado\n(El perfil Default no se puede eliminar)",
+    "fr": "Supprimer le profil sélectionné\n(Le profil Default ne peut pas être supprimé)",
+    "de": "Ausgewähltes Profil löschen\n(Das Default-Profil kann nicht gelöscht werden)",
+    "pt": "Excluir o perfil selecionado\n(O perfil Default não pode ser excluído)",
+    "it": "Elimina il profilo selezionato\n(Il profilo Default non può essere eliminato)"
   },
   "tooltip_create_shortcut": {
     "ja": "現在のプロファイル設定でスライドショーを起動する\nWindowsショートカットを作成します",
-    "en": "Create a Windows shortcut\nthat launches slideshow with current profile"
+    "en": "Create a Windows shortcut\nthat launches slideshow with current profile",
+    "zh-CN": "创建以当前配置文件设置启动幻灯片放映的\nWindows 快捷方式",
+    "zh-TW": "建立以目前設定檔設定啟動投影片放映的\nWindows 捷徑",
+    "ko": "현재 프로필 설정으로 슬라이드쇼를 실행하는\nWindows 바로 가기를 만듭니다",
+    "es": "Crear un acceso directo de Windows\nque inicie la presentación con el perfil actual",
+    "fr": "Créer un raccourci Windows\nqui lance le diaporama avec le profil actuel",
+    "de": "Windows-Verknüpfung erstellen,\ndie die Diashow mit dem aktuellen Profil startet",
+    "pt": "Criar um atalho do Windows\nque inicia a apresentação com o perfil atual",
+    "it": "Crea un collegamento Windows\nche avvia la presentazione con il profilo attuale"
   },
   "tooltip_backup": {
     "ja": "現在の全プロファイル設定を任意の場所へバックアップします",
-    "en": "Backup all profiles to a selected location"
+    "en": "Backup all profiles to a selected location",
+    "zh-CN": "将当前所有配置文件设置备份到指定位置",
+    "zh-TW": "將目前所有設定檔設定備份到指定位置",
+    "ko": "현재의 모든 프로필 설정을 원하는 위치에 백업합니다",
+    "es": "Hacer una copia de seguridad de todos los perfiles en la ubicación elegida",
+    "fr": "Sauvegarder tous les profils à l'emplacement choisi",
+    "de": "Alle Profile an einem ausgewählten Ort sichern",
+    "pt": "Fazer backup de todos os perfis em um local selecionado",
+    "it": "Esegui il backup di tutti i profili in una posizione selezionata"
   },
   "tooltip_restore": {
     "ja": "バックアップファイルから全プロファイル設定を復元します\n（現在の全設定は上書きされます）",
-    "en": "Restore profiles from backup\n(Current settings will be overwritten)"
+    "en": "Restore profiles from backup\n(Current settings will be overwritten)",
+    "zh-CN": "从备份文件还原所有配置文件设置\n（当前所有设置将被覆盖）",
+    "zh-TW": "從備份檔案還原所有設定檔設定\n（目前所有設定將被覆寫）",
+    "ko": "백업 파일에서 모든 프로필 설정을 복원합니다\n(현재의 모든 설정이 덮어써집니다)",
+    "es": "Restaurar los perfiles desde una copia de seguridad\n(La configuración actual se sobrescribirá)",
+    "fr": "Restaurer les profils depuis une sauvegarde\n(Les paramètres actuels seront écrasés)",
+    "de": "Profile aus Sicherung wiederherstellen\n(Aktuelle Einstellungen werden überschrieben)",
+    "pt": "Restaurar os perfis a partir de um backup\n(As configurações atuais serão substituídas)",
+    "it": "Ripristina i profili da un backup\n(Le impostazioni attuali saranno sovrascritte)"
   },
   "tooltip_folder_list": {
     "ja": "画像が保存されているフォルダの一覧です\nドラッグ&ドロップでも追加できます",
-    "en": "List of image folders\nSupports drag and drop"
+    "en": "List of image folders\nSupports drag and drop",
+    "zh-CN": "保存图片的文件夹列表\n也可以通过拖放添加",
+    "zh-TW": "存放圖片的資料夾清單\n也可以用拖放方式加入",
+    "ko": "이미지가 저장된 폴더 목록입니다\n끌어다 놓기로도 추가할 수 있습니다",
+    "es": "Lista de carpetas de imágenes\nTambién puede arrastrar y soltar",
+    "fr": "Liste des dossiers d'images\nLe glisser-déposer est accepté",
+    "de": "Liste der Bildordner\nZiehen und Ablegen wird unterstützt",
+    "pt": "Lista de pastas de imagens\nTambém é possível arrastar e soltar",
+    "it": "Elenco delle cartelle di immagini\nSupporta anche il trascinamento"
   },
   "tooltip_folder_add": {
     "ja": "画像フォルダを追加します",
-    "en": "Add image folder"
+    "en": "Add image folder",
+    "zh-CN": "添加图片文件夹",
+    "zh-TW": "加入圖片資料夾",
+    "ko": "이미지 폴더를 추가합니다",
+    "es": "Agregar carpeta de imágenes",
+    "fr": "Ajouter un dossier d'images",
+    "de": "Bildordner hinzufügen",
+    "pt": "Adicionar pasta de imagens",
+    "it": "Aggiungi cartella di immagini"
   },
   "tooltip_folder_remove": {
     "ja": "選択されたフォルダを一覧から削除します",
-    "en": "Remove selected folder from list"
+    "en": "Remove selected folder from list",
+    "zh-CN": "从列表中删除所选文件夹",
+    "zh-TW": "從清單中刪除所選的資料夾",
+    "ko": "선택한 폴더를 목록에서 제거합니다",
+    "es": "Quitar la carpeta seleccionada de la lista",
+    "fr": "Retirer le dossier sélectionné de la liste",
+    "de": "Ausgewählten Ordner aus der Liste entfernen",
+    "pt": "Remover a pasta selecionada da lista",
+    "it": "Rimuovi la cartella selezionata dall'elenco"
   },
   "tooltip_recursive": {
     "ja": "選択されたフォルダのサブフォルダも検索対象に含めます",
-    "en": "Include subfolders in search"
+    "en": "Include subfolders in search",
+    "zh-CN": "将所选文件夹的子文件夹也纳入搜索范围",
+    "zh-TW": "將所選資料夾的子資料夾也納入搜尋範圍",
+    "ko": "선택한 폴더의 하위 폴더도 검색 대상에 포함합니다",
+    "es": "Incluir las subcarpetas en la búsqueda",
+    "fr": "Inclure les sous-dossiers dans la recherche",
+    "de": "Unterordner in die Suche einbeziehen",
+    "pt": "Incluir as subpastas da pasta selecionada na busca",
+    "it": "Includi nella ricerca anche le sottocartelle della cartella selezionata"
   },
   "tooltip_mode_fullscreen": {
     "ja": "指定したモニターで全画面表示します",
-    "en": "Display in fullscreen on selected monitor"
+    "en": "Display in fullscreen on selected monitor",
+    "zh-CN": "在指定的显示器上全屏显示",
+    "zh-TW": "在指定的螢幕上以全螢幕顯示",
+    "ko": "지정한 모니터에서 전체 화면으로 표시합니다",
+    "es": "Mostrar en pantalla completa en el monitor seleccionado",
+    "fr": "Afficher en plein écran sur le moniteur sélectionné",
+    "de": "Im Vollbild auf dem ausgewählten Monitor anzeigen",
+    "pt": "Exibir em tela inteira no monitor selecionado",
+    "it": "Visualizza a schermo intero sul monitor selezionato"
   },
   "tooltip_mode_window": {
     "ja": "ウィンドウモードで表示します",
-    "en": "Display in windowed mode"
+    "en": "Display in windowed mode",
+    "zh-CN": "以窗口模式显示",
+    "zh-TW": "以視窗模式顯示",
+    "ko": "창 모드로 표시합니다",
+    "es": "Mostrar en modo ventana",
+    "fr": "Afficher en mode fenêtre",
+    "de": "Im Fenstermodus anzeigen",
+    "pt": "Exibir no modo de janela",
+    "it": "Visualizza in modalità finestra"
   },
   "tooltip_window_width": {
-  "ja": "ウィンドウの初期幅を設定します",
-  "en": "Set initial window width"
+    "ja": "ウィンドウの初期幅を設定します",
+    "en": "Set initial window width",
+    "zh-CN": "设置窗口的初始宽度",
+    "zh-TW": "設定視窗的初始寬度",
+    "ko": "창의 초기 너비를 설정합니다",
+    "es": "Establecer el ancho inicial de la ventana",
+    "fr": "Définir la largeur initiale de la fenêtre",
+    "de": "Anfangsbreite des Fensters festlegen",
+    "pt": "Definir a largura inicial da janela",
+    "it": "Imposta la larghezza iniziale della finestra"
   },
   "tooltip_window_height": {
     "ja": "ウィンドウの初期高さを設定します",
-    "en": "Set initial window height"
+    "en": "Set initial window height",
+    "zh-CN": "设置窗口的初始高度",
+    "zh-TW": "設定視窗的初始高度",
+    "ko": "창의 초기 높이를 설정합니다",
+    "es": "Establecer el alto inicial de la ventana",
+    "fr": "Définir la hauteur initiale de la fenêtre",
+    "de": "Anfangshöhe des Fensters festlegen",
+    "pt": "Definir a altura inicial da janela",
+    "it": "Imposta l'altezza iniziale della finestra"
   },
   "tooltip_window_resizable": {
     "ja": "ウィンドウのサイズを変更できるようにします",
-    "en": "Allow window resizing"
+    "en": "Allow window resizing",
+    "zh-CN": "允许调整窗口大小",
+    "zh-TW": "允許調整視窗大小",
+    "ko": "창 크기를 변경할 수 있게 합니다",
+    "es": "Permitir cambiar el tamaño de la ventana",
+    "fr": "Autoriser le redimensionnement de la fenêtre",
+    "de": "Größenänderung des Fensters zulassen",
+    "pt": "Permitir redimensionar a janela",
+    "it": "Consenti il ridimensionamento della finestra"
   },
   "tooltip_monitor_select": {
     "ja": "スライドショーを表示するモニターを選択します",
-    "en": "Select monitor for slideshow"
+    "en": "Select monitor for slideshow",
+    "zh-CN": "选择显示幻灯片放映的显示器",
+    "zh-TW": "選取顯示投影片放映的螢幕",
+    "ko": "슬라이드쇼를 표시할 모니터를 선택합니다",
+    "es": "Seleccione el monitor para la presentación",
+    "fr": "Sélectionner le moniteur du diaporama",
+    "de": "Monitor für die Diashow auswählen",
+    "pt": "Selecione o monitor para a apresentação",
+    "it": "Seleziona il monitor per la presentazione"
   },
   "tooltip_interval": {
     "ja": "各画像の表示時間を設定します（1-60秒）",
-    "en": "Set display interval per image (1–60 seconds)"
+    "en": "Set display interval per image (1–60 seconds)",
+    "zh-CN": "设置每张图片的显示时间（1-60 秒）",
+    "zh-TW": "設定每張圖片的顯示時間（1-60 秒）",
+    "ko": "각 이미지의 표시 시간을 설정합니다(1-60초)",
+    "es": "Establecer el tiempo de visualización por imagen (1-60 segundos)",
+    "fr": "Définir la durée d'affichage par image (1–60 secondes)",
+    "de": "Anzeigedauer pro Bild festlegen (1–60 Sekunden)",
+    "pt": "Definir o tempo de exibição de cada imagem (1–60 segundos)",
+    "it": "Imposta il tempo di visualizzazione di ogni immagine (1–60 secondi)"
   },
   "tooltip_order_name": {
     "ja": "ファイル名順に画像を表示します",
-    "en": "Sort images by filename"
+    "en": "Sort images by filename",
+    "zh-CN": "按文件名顺序显示图片",
+    "zh-TW": "依檔名順序顯示圖片",
+    "ko": "파일 이름순으로 이미지를 표시합니다",
+    "es": "Mostrar las imágenes por nombre de archivo",
+    "fr": "Trier les images par nom de fichier",
+    "de": "Bilder nach Dateiname sortieren",
+    "pt": "Exibir as imagens em ordem de nome de arquivo",
+    "it": "Visualizza le immagini in ordine di nome file"
   },
   "tooltip_order_random": {
     "ja": "ランダムな順序で画像を表示します",
-    "en": "Display images in random order"
+    "en": "Display images in random order",
+    "zh-CN": "以随机顺序显示图片",
+    "zh-TW": "以隨機順序顯示圖片",
+    "ko": "무작위 순서로 이미지를 표시합니다",
+    "es": "Mostrar las imágenes en orden aleatorio",
+    "fr": "Afficher les images dans un ordre aléatoire",
+    "de": "Bilder in zufälliger Reihenfolge anzeigen",
+    "pt": "Exibir as imagens em ordem aleatória",
+    "it": "Visualizza le immagini in ordine casuale"
   },
   "tooltip_front": {
     "ja": "スライドショーを他のウィンドウより前面に表示します",
-    "en": "Keep slideshow above other windows"
+    "en": "Keep slideshow above other windows",
+    "zh-CN": "将幻灯片放映显示在其他窗口前面",
+    "zh-TW": "將投影片放映顯示在其他視窗前面",
+    "ko": "슬라이드쇼를 다른 창보다 앞에 표시합니다",
+    "es": "Mantener la presentación delante de otras ventanas",
+    "fr": "Garder le diaporama au-dessus des autres fenêtres",
+    "de": "Diashow über anderen Fenstern halten",
+    "pt": "Manter a apresentação acima das outras janelas",
+    "it": "Mantieni la presentazione sopra le altre finestre"
   },
   "tooltip_back": {
     "ja": "スライドショーを他のウィンドウより背面に表示します",
-    "en": "Send slideshow behind other windows"
+    "en": "Send slideshow behind other windows",
+    "zh-CN": "将幻灯片放映显示在其他窗口后面",
+    "zh-TW": "將投影片放映顯示在其他視窗後面",
+    "ko": "슬라이드쇼를 다른 창보다 뒤에 표시합니다",
+    "es": "Enviar la presentación detrás de otras ventanas",
+    "fr": "Placer le diaporama derrière les autres fenêtres",
+    "de": "Diashow hinter andere Fenster legen",
+    "pt": "Enviar a apresentação para trás das outras janelas",
+    "it": "Invia la presentazione dietro le altre finestre"
   },
   "tooltip_fit_cover": {
     "ja": "画像を画面全体に表示します（一部がトリミングされる場合があります）",
-    "en": "Fill screen (image may be cropped)"
+    "en": "Fill screen (image may be cropped)",
+    "zh-CN": "将图片铺满整个屏幕（部分内容可能被裁剪）",
+    "zh-TW": "將圖片填滿整個螢幕（部分內容可能被裁切）",
+    "ko": "이미지를 화면 전체에 표시합니다(일부가 잘릴 수 있습니다)",
+    "es": "Llenar la pantalla (la imagen puede recortarse)",
+    "fr": "Remplir l'écran (l'image peut être rognée)",
+    "de": "Bildschirm füllen (Bild kann zugeschnitten werden)",
+    "pt": "Preencher a tela (a imagem pode ser cortada)",
+    "it": "Riempi lo schermo (l'immagine potrebbe essere ritagliata)"
   },
   "tooltip_fit_contain": {
     "ja": "画像全体が見えるように表示します（黒い余白が表示される場合があります）",
-    "en": "Fit image within screen (may show borders)"
+    "en": "Fit image within screen (may show borders)",
+    "zh-CN": "完整显示图片（可能出现黑色边框）",
+    "zh-TW": "完整顯示圖片（可能出現黑色邊框）",
+    "ko": "이미지 전체가 보이도록 표시합니다(검은 여백이 표시될 수 있습니다)",
+    "es": "Ajustar la imagen a la pantalla (pueden verse bordes negros)",
+    "fr": "Ajuster l'image à l'écran (des bordures peuvent apparaître)",
+    "de": "Bild in den Bildschirm einpassen (Ränder können sichtbar sein)",
+    "pt": "Exibir a imagem inteira na tela (podem aparecer bordas pretas)",
+    "it": "Visualizza l'intera immagine nello schermo (potrebbero apparire bordi neri)"
   },
-    "tooltip_show_filename": {
+  "tooltip_show_filename": {
     "ja": "画像の下部にファイル名を表示します",
-    "en": "Show filename at the bottom of the image"
+    "en": "Show filename at the bottom of the image",
+    "zh-CN": "在图片底部显示文件名",
+    "zh-TW": "在圖片底部顯示檔名",
+    "ko": "이미지 하단에 파일 이름을 표시합니다",
+    "es": "Mostrar el nombre de archivo en la parte inferior de la imagen",
+    "fr": "Afficher le nom du fichier en bas de l'image",
+    "de": "Dateinamen unten im Bild anzeigen",
+    "pt": "Mostrar o nome do arquivo na parte inferior da imagem",
+    "it": "Mostra il nome file nella parte inferiore dell'immagine"
   },
   "tooltip_v_pos": {
     "ja": "ファイル名の垂直位置を設定します",
-    "en": "Set vertical position of filename"
+    "en": "Set vertical position of filename",
+    "zh-CN": "设置文件名的垂直位置",
+    "zh-TW": "設定檔名的垂直位置",
+    "ko": "파일 이름의 세로 위치를 설정합니다",
+    "es": "Establecer la posición vertical del nombre de archivo",
+    "fr": "Définir la position verticale du nom du fichier",
+    "de": "Vertikale Position des Dateinamens festlegen",
+    "pt": "Definir a posição vertical do nome do arquivo",
+    "it": "Imposta la posizione verticale del nome file"
   },
   "tooltip_h_pos": {
     "ja": "ファイル名の水平位置を設定します",
-    "en": "Set horizontal position of filename"
+    "en": "Set horizontal position of filename",
+    "zh-CN": "设置文件名的水平位置",
+    "zh-TW": "設定檔名的水平位置",
+    "ko": "파일 이름의 가로 위치를 설정합니다",
+    "es": "Establecer la posición horizontal del nombre de archivo",
+    "fr": "Définir la position horizontale du nom du fichier",
+    "de": "Horizontale Position des Dateinamens festlegen",
+    "pt": "Definir a posição horizontal do nome do arquivo",
+    "it": "Imposta la posizione orizzontale del nome file"
   },
   "tooltip_font_select": {
     "ja": "ファイル名表示に使用するフォントを選択します",
-    "en": "Select font used for filename display"
+    "en": "Select font used for filename display",
+    "zh-CN": "选择显示文件名所用的字体",
+    "zh-TW": "選取顯示檔名所用的字型",
+    "ko": "파일 이름 표시에 사용할 글꼴을 선택합니다",
+    "es": "Seleccione la fuente para mostrar el nombre de archivo",
+    "fr": "Sélectionner la police du nom du fichier",
+    "de": "Schriftart für die Dateinamenanzeige auswählen",
+    "pt": "Selecione a fonte usada para exibir o nome do arquivo",
+    "it": "Seleziona il carattere usato per visualizzare il nome file"
   },
   "tooltip_filename_v_offset": {
     "ja": "ファイル名の垂直位置を微調整します\n（マイナス値で上、プラス値で下に移動）",
-    "en": "Fine-tune filename vertical position\n(negative = up, positive = down)"
+    "en": "Fine-tune filename vertical position\n(negative = up, positive = down)",
+    "zh-CN": "微调文件名的垂直位置\n（负值向上移动，正值向下移动）",
+    "zh-TW": "微調檔名的垂直位置\n（負值向上移動，正值向下移動）",
+    "ko": "파일 이름의 세로 위치를 미세 조정합니다\n(음수 값은 위로, 양수 값은 아래로 이동)",
+    "es": "Ajustar con precisión la posición vertical del nombre de archivo\n(negativo = arriba, positivo = abajo)",
+    "fr": "Régler finement la position verticale du nom du fichier\n(négatif = haut, positif = bas)",
+    "de": "Vertikale Position des Dateinamens feinjustieren\n(negativ = oben, positiv = unten)",
+    "pt": "Ajustar com precisão a posição vertical do nome do arquivo\n(negativo = para cima, positivo = para baixo)",
+    "it": "Regola con precisione la posizione verticale del nome file\n(negativo = su, positivo = giù)"
   },
   "tooltip_filename_h_offset": {
     "ja": "ファイル名の水平位置を微調整します\n（マイナス値で左、プラス値で右に移動）",
-    "en": "Fine-tune filename horizontal position\n(negative = left, positive = right)"
+    "en": "Fine-tune filename horizontal position\n(negative = left, positive = right)",
+    "zh-CN": "微调文件名的水平位置\n（负值向左移动，正值向右移动）",
+    "zh-TW": "微調檔名的水平位置\n（負值向左移動，正值向右移動）",
+    "ko": "파일 이름의 가로 위치를 미세 조정합니다\n(음수 값은 왼쪽으로, 양수 값은 오른쪽으로 이동)",
+    "es": "Ajustar con precisión la posición horizontal del nombre de archivo\n(negativo = izquierda, positivo = derecha)",
+    "fr": "Régler finement la position horizontale du nom du fichier\n(négatif = gauche, positif = droite)",
+    "de": "Horizontale Position des Dateinamens feinjustieren\n(negativ = links, positiv = rechts)",
+    "pt": "Ajustar com precisão a posição horizontal do nome do arquivo\n(negativo = para a esquerda, positivo = para a direita)",
+    "it": "Regola con precisione la posizione orizzontale del nome file\n(negativo = sinistra, positivo = destra)"
   },
   "tooltip_crossfade": {
     "ja": "画像が徐々に切り替わるクロスフェード効果",
-    "en": "Crossfade transition between images"
+    "en": "Crossfade transition between images",
+    "zh-CN": "图片逐渐切换的交叉淡化效果",
+    "zh-TW": "圖片逐漸切換的交叉淡化特效",
+    "ko": "이미지가 서서히 전환되는 크로스페이드 효과",
+    "es": "Efecto de fundido cruzado entre imágenes",
+    "fr": "Transition en fondu enchaîné entre les images",
+    "de": "Überblendung zwischen Bildern",
+    "pt": "Transição em que as imagens se dissolvem gradualmente uma na outra",
+    "it": "Transizione in cui le immagini si dissolvono gradualmente l'una nell'altra"
   },
   "tooltip_slide": {
     "ja": "画像が上下左右からスライドして切り替わる効果",
-    "en": "Slide transition from directions"
+    "en": "Slide transition from directions",
+    "zh-CN": "图片从上下左右滑入切换的效果",
+    "zh-TW": "圖片從上下左右滑入切換的特效",
+    "ko": "이미지가 상하좌우에서 슬라이드하며 전환되는 효과",
+    "es": "La imagen se desliza desde arriba, abajo, la izquierda o la derecha",
+    "fr": "Les images glissent depuis le haut, le bas, la gauche ou la droite",
+    "de": "Schiebeübergang von oben, unten, links oder rechts",
+    "pt": "Transição em que a imagem desliza de cima, de baixo, da esquerda ou da direita",
+    "it": "Transizione in cui l'immagine scorre dall'alto, dal basso, da sinistra o da destra"
   },
   "tooltip_zoom": {
     "ja": "ズームイン・ズームアウトしながら切り替わる効果",
-    "en": "Zoom in/out transition effect"
+    "en": "Zoom in/out transition effect",
+    "zh-CN": "放大、缩小切换的效果",
+    "zh-TW": "放大、縮小切換的特效",
+    "ko": "확대·축소하면서 전환되는 효과",
+    "es": "Transición con acercamiento y alejamiento",
+    "fr": "Transition avec zoom avant/arrière",
+    "de": "Übergang mit Hinein-/Herauszoomen",
+    "pt": "Transição com zoom de aproximação ou afastamento",
+    "it": "Transizione con zoom in avanti o indietro"
   },
   "tooltip_wipe": {
     "ja": "画像が8方向からワイプして切り替わる効果",
-    "en": "Wipe transition from 8 directions"
+    "en": "Wipe transition from 8 directions",
+    "zh-CN": "图片从 8 个方向擦除切换的效果",
+    "zh-TW": "圖片從 8 個方向擦除切換的特效",
+    "ko": "이미지가 8방향에서 와이프하며 전환되는 효과",
+    "es": "Efecto de barrido desde 8 direcciones",
+    "fr": "Transition en balayage depuis 8 directions",
+    "de": "Wischübergang aus 8 Richtungen",
+    "pt": "Transição de varredura a partir de 8 direções",
+    "it": "Transizione a tendina da 8 direzioni"
   },
   "tooltip_fade_to_black": {
     "ja": "一度黒画面になってから次の画像に切り替わる効果",
-    "en": "Fade to black between images"
+    "en": "Fade to black between images",
+    "zh-CN": "先变为黑屏再切换到下一张图片的效果",
+    "zh-TW": "先變成黑畫面再切換到下一張圖片的特效",
+    "ko": "일단 검은 화면이 된 뒤 다음 이미지로 전환되는 효과",
+    "es": "La pantalla se funde a negro antes de pasar a la siguiente imagen",
+    "fr": "Fondu au noir entre les images",
+    "de": "Schwarzblende zwischen Bildern",
+    "pt": "Transição que escurece até o preto antes da próxima imagem",
+    "it": "Transizione che sfuma al nero prima dell'immagine successiva"
   },
-    "tooltip_effect_order": {
+  "tooltip_effect_order": {
     "ja": "選択されたエフェクトを順番に適用します",
-    "en": "Apply selected effects in order"
+    "en": "Apply selected effects in order",
+    "zh-CN": "按顺序应用所选效果",
+    "zh-TW": "依序套用所選的特效",
+    "ko": "선택한 효과를 순서대로 적용합니다",
+    "es": "Aplicar los efectos seleccionados en orden",
+    "fr": "Appliquer les effets sélectionnés dans l'ordre",
+    "de": "Ausgewählte Effekte der Reihe nach anwenden",
+    "pt": "Aplicar os efeitos selecionados em ordem",
+    "it": "Applica gli effetti selezionati in ordine"
   },
   "tooltip_effect_random": {
     "ja": "選択されたエフェクトをランダムに適用します",
-    "en": "Apply selected effects randomly"
+    "en": "Apply selected effects randomly",
+    "zh-CN": "随机应用所选效果",
+    "zh-TW": "隨機套用所選的特效",
+    "ko": "선택한 효과를 무작위로 적용합니다",
+    "es": "Aplicar los efectos seleccionados al azar",
+    "fr": "Appliquer les effets sélectionnés au hasard",
+    "de": "Ausgewählte Effekte zufällig anwenden",
+    "pt": "Aplicar os efeitos selecionados aleatoriamente",
+    "it": "Applica gli effetti selezionati in modo casuale"
   },
   "tooltip_fade_duration": {
     "ja": "画像切り替え時のエフェクト時間を設定します（0.1-10.0秒）",
-    "en": "Set transition effect duration (0.1-10.0s)"
+    "en": "Set transition effect duration (0.1-10.0s)",
+    "zh-CN": "设置图片切换时的效果时间（0.1-10.0 秒）",
+    "zh-TW": "設定圖片切換時的特效時間（0.1-10.0 秒）",
+    "ko": "이미지 전환 시 효과 시간을 설정합니다(0.1-10.0초)",
+    "es": "Establecer la duración del efecto de transición (0.1-10.0 s)",
+    "fr": "Définir la durée de la transition (0,1-10,0 s)",
+    "de": "Dauer des Übergangseffekts festlegen (0,1-10,0 Sek.)",
+    "pt": "Definir a duração do efeito de transição (0,1-10,0 s)",
+    "it": "Imposta la durata dell'effetto di transizione (0,1-10,0 s)"
   },
   "tooltip_ken_burns": {
     "ja": "画像にゆっくりとしたズーム・パン効果を適用します\n映画的な動きのある表示になります",
-    "en": "Apply slow zoom and pan (Ken Burns effect)\nCreates cinematic motion"
+    "en": "Apply slow zoom and pan (Ken Burns effect)\nCreates cinematic motion",
+    "zh-CN": "为图片应用缓慢的缩放和平移效果（Ken Burns 效果）\n呈现电影般的动态效果",
+    "zh-TW": "為圖片套用緩慢的縮放與平移特效（Ken Burns 特效）\n呈現電影般的動態效果",
+    "ko": "이미지에 느린 확대/축소·패닝 효과를 적용합니다\n영화처럼 움직임이 있는 표시가 됩니다",
+    "es": "Aplicar un zoom y desplazamiento lentos (efecto Ken Burns)\nCrea un movimiento cinematográfico",
+    "fr": "Appliquer un lent zoom et panoramique (effet Ken Burns)\nCrée un mouvement cinématographique",
+    "de": "Langsamen Zoom und Schwenk anwenden (Ken Burns-Effekt)\nErzeugt filmische Bewegung",
+    "pt": "Aplicar zoom e panorâmica lentos (efeito Ken Burns)\nCria um movimento cinematográfico",
+    "it": "Applica uno zoom e una panoramica lenti (effetto Ken Burns)\nCrea un movimento cinematografico"
   },
   "tooltip_ken_intensity": {
     "ja": "Ken Burns効果の強度を調整します\n1:控えめな動き ← → 10:ダイナミックな動き\n速度は表示時間にも依存します",
-    "en": "Adjust Ken Burns intensity\n1: subtle ← → 10: dynamic\nSpeed depends on display duration"
+    "en": "Adjust Ken Burns intensity\n1: subtle ← → 10: dynamic\nSpeed depends on display duration",
+    "zh-CN": "调整 Ken Burns 效果的强度\n1：轻微移动 ← → 10：大幅移动\n速度也取决于显示时间",
+    "zh-TW": "調整 Ken Burns 特效的強度\n1：輕微移動 ← → 10：大幅移動\n速度也取決於顯示時間",
+    "ko": "Ken Burns 효과의 강도를 조정합니다\n1: 절제된 움직임 ← → 10: 역동적인 움직임\n속도는 표시 시간에도 영향을 받습니다",
+    "es": "Ajustar la intensidad del efecto Ken Burns\n1: movimiento sutil ← → 10: movimiento dinámico\nLa velocidad también depende del tiempo de visualización",
+    "fr": "Régler l'intensité de l'effet Ken Burns\n1 : discret ← → 10 : dynamique\nLa vitesse dépend de la durée d'affichage",
+    "de": "Stärke des Ken Burns-Effekts anpassen\n1: dezent ← → 10: dynamisch\nGeschwindigkeit hängt von der Anzeigedauer ab",
+    "pt": "Ajustar a intensidade do efeito Ken Burns\n1: sutil ← → 10: dinâmico\nA velocidade também depende do tempo de exibição",
+    "it": "Regola l'intensità dell'effetto Ken Burns\n1: delicato ← → 10: dinamico\nLa velocità dipende anche dal tempo di visualizzazione"
   },
   "tooltip_about_button": {
     "ja": "アプリケーションのバージョン情報と機能説明を表示します",
-    "en": "Show application version and information"
+    "en": "Show application version and information",
+    "zh-CN": "显示应用程序的版本信息和功能说明",
+    "zh-TW": "顯示應用程式的版本資訊與功能說明",
+    "ko": "애플리케이션의 버전 정보와 기능 설명을 표시합니다",
+    "es": "Mostrar la versión e información de la aplicación",
+    "fr": "Afficher la version et les informations de l'application",
+    "de": "Anwendungsversion und -informationen anzeigen",
+    "pt": "Mostrar a versão e as informações do aplicativo",
+    "it": "Mostra la versione e le informazioni sull'applicazione"
   },
   "log_icon_missing": {
     "ja": "icon.icoが見つかりませんシステムアイコンを使用します",
-    "en": "icon.ico not found, using system icon"
+    "en": "icon.ico not found, using system icon",
+    "zh-CN": "找不到 icon.ico，将使用系统图标",
+    "zh-TW": "找不到 icon.ico，將使用系統圖示",
+    "ko": "icon.ico를 찾을 수 없어 시스템 아이콘을 사용합니다",
+    "es": "No se encontró icon.ico; se usará el icono del sistema",
+    "fr": "icon.ico introuvable, utilisation de l'icône système",
+    "de": "icon.ico nicht gefunden, Systemsymbol wird verwendet",
+    "pt": "icon.ico não encontrado, usando o ícone do sistema",
+    "it": "icon.ico non trovato, uso dell'icona di sistema"
   },
   "msg_restart_required": {
     "ja": "設定変更を反映するため、スライドショーを再起動します",
-    "en": "Restart required to apply settings"
+    "en": "Restart required to apply settings",
+    "zh-CN": "为使设置更改生效，将重新启动幻灯片放映",
+    "zh-TW": "為使設定變更生效，將重新啟動投影片放映",
+    "ko": "설정 변경을 반영하기 위해 슬라이드쇼를 다시 시작합니다",
+    "es": "La presentación se reiniciará para aplicar los cambios de configuración",
+    "fr": "Le diaporama doit redémarrer pour appliquer les paramètres",
+    "de": "Die Diashow muss neu gestartet werden, um die Einstellungen zu übernehmen",
+    "pt": "A apresentação será reiniciada para aplicar as alterações",
+    "it": "La presentazione verrà riavviata per applicare le modifiche"
   },
-    "error_missing_setting_key": {
+  "error_missing_setting_key": {
     "ja": "必須設定が見つかりません",
-    "en": "Required setting not found"
+    "en": "Required setting not found",
+    "zh-CN": "找不到必需的设置",
+    "zh-TW": "找不到必要的設定",
+    "ko": "필수 설정을 찾을 수 없습니다",
+    "es": "No se encontró una configuración obligatoria",
+    "fr": "Paramètre requis introuvable",
+    "de": "Erforderliche Einstellung nicht gefunden",
+    "pt": "Configuração obrigatória não encontrada",
+    "it": "Impostazione obbligatoria non trovata"
   },
   "error_invalid_interval_range": {
     "ja": "切替時間は1〜3600秒の範囲で設定してください",
-    "en": "Interval must be between 1 and 3600 seconds"
+    "en": "Interval must be between 1 and 3600 seconds",
+    "zh-CN": "切换时间请设置在 1〜3600 秒范围内",
+    "zh-TW": "切換時間請設定在 1〜3600 秒範圍內",
+    "ko": "전환 시간은 1~3600초 범위에서 설정해 주세요",
+    "es": "El intervalo debe estar entre 1 y 3600 segundos",
+    "fr": "L'intervalle doit être entre 1 et 3600 secondes",
+    "de": "Intervall muss zwischen 1 und 3600 Sekunden liegen",
+    "pt": "O intervalo deve estar entre 1 e 3600 segundos",
+    "it": "L'intervallo deve essere compreso tra 1 e 3600 secondi"
   },
   "error_invalid_effect_duration_range": {
     "ja": "切替エフェクト時間は1〜10秒の範囲で設定してください",
-    "en": "Effect duration must be between 1 and 10 seconds"
+    "en": "Effect duration must be between 1 and 10 seconds",
+    "zh-CN": "切换效果时间请设置在 1〜10 秒范围内",
+    "zh-TW": "轉場特效時間請設定在 1〜10 秒範圍內",
+    "ko": "전환 효과 시간은 1~10초 범위에서 설정해 주세요",
+    "es": "La duración del efecto debe estar entre 1 y 10 segundos",
+    "fr": "La durée de l'effet doit être entre 1 et 10 secondes",
+    "de": "Effektdauer muss zwischen 1 und 10 Sekunden liegen",
+    "pt": "A duração do efeito deve estar entre 1 e 10 segundos",
+    "it": "La durata dell'effetto deve essere compresa tra 1 e 10 secondi"
   },
   "error_monitor_out_of_range": {
     "ja": "モニター番号が範囲外です（利用可能: 0〜{max_monitor}）",
-    "en": "Monitor index out of range (available: 0 to {max_monitor})"
+    "en": "Monitor index out of range (available: 0 to {max_monitor})",
+    "zh-CN": "显示器编号超出范围（可用：0〜{max_monitor}）",
+    "zh-TW": "螢幕編號超出範圍（可用：0〜{max_monitor}）",
+    "ko": "모니터 번호가 범위를 벗어났습니다(이용 가능: 0~{max_monitor})",
+    "es": "Número de monitor fuera de rango (disponibles: 0 a {max_monitor})",
+    "fr": "Indice de moniteur hors limites (disponibles : 0 à {max_monitor})",
+    "de": "Monitorindex außerhalb des Bereichs (verfügbar: 0 bis {max_monitor})",
+    "pt": "Índice do monitor fora do intervalo (disponível: 0 a {max_monitor})",
+    "it": "Indice del monitor fuori intervallo (disponibile: da 0 a {max_monitor})"
   },
   "error_profile_write_failed": {
     "ja": "プロファイルファイルの書き込みに失敗しました: {e}",
-    "en": "Failed to write profile file: {e}"
+    "en": "Failed to write profile file: {e}",
+    "zh-CN": "写入配置文件失败: {e}",
+    "zh-TW": "寫入設定檔失敗: {e}",
+    "ko": "프로필 파일 쓰기에 실패했습니다: {e}",
+    "es": "No se pudo escribir el archivo de perfil: {e}",
+    "fr": "Échec de l'écriture du fichier de profil : {e}",
+    "de": "Profildatei konnte nicht geschrieben werden: {e}",
+    "pt": "Não foi possível gravar o arquivo de perfil: {e}",
+    "it": "Impossibile scrivere il file del profilo: {e}"
   },
   "error_settings_validation": {
     "ja": "設定エラー",
-    "en": "Settings error"
+    "en": "Settings error",
+    "zh-CN": "设置错误",
+    "zh-TW": "設定錯誤",
+    "ko": "설정 오류",
+    "es": "Error de configuración",
+    "fr": "Erreur de paramètres",
+    "de": "Einstellungsfehler",
+    "pt": "Erro de configuração",
+    "it": "Errore di impostazione"
   },
   "font_bold_label": {
     "ja": "太字",
-    "en": "Bold"
+    "en": "Bold",
+    "zh-CN": "粗体",
+    "zh-TW": "粗體",
+    "ko": "굵게",
+    "es": "Negrita",
+    "fr": "Gras",
+    "de": "Fett",
+    "pt": "Negrito",
+    "it": "Grassetto"
   },
   "font_regular_label": {
     "ja": "標準",
-    "en": "Regular"
+    "en": "Regular",
+    "zh-CN": "常规",
+    "zh-TW": "標準",
+    "ko": "보통",
+    "es": "Normal",
+    "fr": "Normal",
+    "de": "Normal",
+    "pt": "Normal",
+    "it": "Normale"
   },
   "error_profile_deleted_external": {
     "ja": "プロファイル '{profile}' は他のプロセスで削除されました\nDefaultプロファイルに切り替えます",
-    "en": "Profile '{profile}' was deleted externally\nSwitching to Default profile"
+    "en": "Profile '{profile}' was deleted externally\nSwitching to Default profile",
+    "zh-CN": "配置文件 '{profile}' 已被其他进程删除\n将切换到 Default 配置文件",
+    "zh-TW": "設定檔 '{profile}' 已被其他程序刪除\n將切換到 Default 設定檔",
+    "ko": "프로필 '{profile}'이(가) 다른 프로세스에서 삭제되었습니다\nDefault 프로필로 전환합니다",
+    "es": "El perfil '{profile}' fue eliminado por otro proceso\nSe cambiará al perfil Default",
+    "fr": "Le profil '{profile}' a été supprimé par un autre processus\nPassage au profil Default",
+    "de": "Profil '{profile}' wurde von einem anderen Prozess gelöscht\nWechsel zum Default-Profil",
+    "pt": "O perfil '{profile}' foi excluído por outro processo\nAlternando para o perfil Default",
+    "it": "Il profilo '{profile}' è stato eliminato da un altro processo\nPassaggio al profilo Default"
   },
   "error_profile_save_failed": {
     "ja": "プロファイルの保存中にエラーが発生しました:\n{e}",
-    "en": "Error occurred while saving profile:\n{e}"
+    "en": "Error occurred while saving profile:\n{e}",
+    "zh-CN": "保存配置文件时发生错误:\n{e}",
+    "zh-TW": "儲存設定檔時發生錯誤:\n{e}",
+    "ko": "프로필 저장 중 오류가 발생했습니다:\n{e}",
+    "es": "Se produjo un error al guardar el perfil:\n{e}",
+    "fr": "Erreur lors de l'enregistrement du profil :\n{e}",
+    "de": "Fehler beim Speichern des Profils:\n{e}",
+    "pt": "Ocorreu um erro ao salvar o perfil:\n{e}",
+    "it": "Si è verificato un errore durante il salvataggio del profilo:\n{e}"
   },
-    "msg_profile_unsaved_changes": {
+  "msg_profile_unsaved_changes": {
     "ja": "プロファイル '{profile_name}' に未保存の変更があります\n保存しますか？",
-    "en": "Profile '{profile_name}' has unsaved changes\nDo you want to save?"
+    "en": "Profile '{profile_name}' has unsaved changes\nDo you want to save?",
+    "zh-CN": "配置文件 '{profile_name}' 有未保存的更改\n要保存吗？",
+    "zh-TW": "設定檔 '{profile_name}' 有未儲存的變更\n要儲存嗎？",
+    "ko": "프로필 '{profile_name}'에 저장되지 않은 변경 사항이 있습니다\n저장하시겠습니까?",
+    "es": "El perfil '{profile_name}' tiene cambios sin guardar\n¿Desea guardarlo?",
+    "fr": "Le profil '{profile_name}' contient des modifications non enregistrées\nVoulez-vous l'enregistrer ?",
+    "de": "Profil '{profile_name}' hat ungespeicherte Änderungen\nMöchten Sie speichern?",
+    "pt": "O perfil '{profile_name}' tem alterações não salvas\nDeseja salvar?",
+    "it": "Il profilo '{profile_name}' ha modifiche non salvate\nVuoi salvare?"
   },
   "btn_discard": {
     "ja": "破棄",
-    "en": "Discard"
+    "en": "Discard",
+    "zh-CN": "放弃",
+    "zh-TW": "放棄",
+    "ko": "버리기",
+    "es": "Descartar",
+    "fr": "Abandonner",
+    "de": "Verwerfen",
+    "pt": "Descartar",
+    "it": "Scarta"
   },
   "dialog_new_profile": {
     "ja": "新規プロファイル",
-    "en": "New Profile"
+    "en": "New Profile",
+    "zh-CN": "新建配置文件",
+    "zh-TW": "新增設定檔",
+    "ko": "새 프로필",
+    "es": "Perfil nuevo",
+    "fr": "Nouveau profil",
+    "de": "Neues Profil",
+    "pt": "Novo perfil",
+    "it": "Nuovo profilo"
   },
   "msg_enter_new_profile_name": {
     "ja": "新しいプロファイル名を入力:",
-    "en": "Enter new profile name:"
+    "en": "Enter new profile name:",
+    "zh-CN": "输入新的配置文件名称:",
+    "zh-TW": "輸入新的設定檔名稱:",
+    "ko": "새 프로필 이름 입력:",
+    "es": "Ingrese el nombre del perfil nuevo:",
+    "fr": "Saisissez le nom du nouveau profil :",
+    "de": "Namen des neuen Profils eingeben:",
+    "pt": "Digite o nome do novo perfil:",
+    "it": "Inserisci il nome del nuovo profilo:"
   },
   "warn_profile_exists": {
     "ja": "そのプロファイル名は既に存在します",
-    "en": "That profile name already exists"
+    "en": "That profile name already exists",
+    "zh-CN": "该配置文件名称已存在",
+    "zh-TW": "該設定檔名稱已存在",
+    "ko": "해당 프로필 이름이 이미 존재합니다",
+    "es": "Ese nombre de perfil ya existe",
+    "fr": "Ce nom de profil existe déjà",
+    "de": "Dieser Profilname existiert bereits",
+    "pt": "Esse nome de perfil já existe",
+    "it": "Questo nome di profilo esiste già"
   },
   "warn_default_profile_rename": {
     "ja": "Defaultプロファイルの名前は変更できません",
-    "en": "Default profile name cannot be changed"
+    "en": "Default profile name cannot be changed",
+    "zh-CN": "无法重命名 Default 配置文件",
+    "zh-TW": "無法重新命名 Default 設定檔",
+    "ko": "Default 프로필의 이름은 변경할 수 없습니다",
+    "es": "El perfil Default no se puede renombrar",
+    "fr": "Le nom du profil Default ne peut pas être modifié",
+    "de": "Der Name des Default-Profils kann nicht geändert werden",
+    "pt": "O nome do perfil Default não pode ser alterado",
+    "it": "Il nome del profilo Default non può essere modificato"
   },
   "dialog_profile_rename": {
     "ja": "プロファイルの名前変更",
-    "en": "Rename Profile"
+    "en": "Rename Profile",
+    "zh-CN": "重命名配置文件",
+    "zh-TW": "重新命名設定檔",
+    "ko": "프로필 이름 변경",
+    "es": "Renombrar perfil",
+    "fr": "Renommer le profil",
+    "de": "Profil umbenennen",
+    "pt": "Renomear perfil",
+    "it": "Rinomina profilo"
   },
   "msg_enter_new_profile_name_for": {
     "ja": "プロファイル '{profile}' の新しい名前を入力:",
-    "en": "Enter new name for profile '{profile}':"
+    "en": "Enter new name for profile '{profile}':",
+    "zh-CN": "输入配置文件 '{profile}' 的新名称:",
+    "zh-TW": "輸入設定檔 '{profile}' 的新名稱:",
+    "ko": "프로필 '{profile}'의 새 이름 입력:",
+    "es": "Ingrese el nuevo nombre del perfil '{profile}':",
+    "fr": "Saisissez le nouveau nom du profil '{profile}' :",
+    "de": "Neuen Namen für Profil '{profile}' eingeben:",
+    "pt": "Digite o novo nome do perfil '{profile}':",
+    "it": "Inserisci il nuovo nome per il profilo '{profile}':"
   },
   "warn_profile_name_empty": {
     "ja": "プロファイル名は空にできません",
-    "en": "Profile name cannot be empty"
+    "en": "Profile name cannot be empty",
+    "zh-CN": "配置文件名称不能为空",
+    "zh-TW": "設定檔名稱不可空白",
+    "ko": "프로필 이름은 비워 둘 수 없습니다",
+    "es": "El nombre del perfil no puede estar vacío",
+    "fr": "Le nom du profil ne peut pas être vide",
+    "de": "Profilname darf nicht leer sein",
+    "pt": "O nome do perfil não pode ficar vazio",
+    "it": "Il nome del profilo non può essere vuoto"
   },
   "dialog_profile_duplicate": {
     "ja": "プロファイルの複製",
-    "en": "Duplicate Profile"
+    "en": "Duplicate Profile",
+    "zh-CN": "复制配置文件",
+    "zh-TW": "複製設定檔",
+    "ko": "프로필 복제",
+    "es": "Duplicar perfil",
+    "fr": "Dupliquer le profil",
+    "de": "Profil duplizieren",
+    "pt": "Duplicar perfil",
+    "it": "Duplica profilo"
   },
   "msg_enter_duplicate_profile_name_for": {
     "ja": "'{profile}' の複製名を入力:",
-    "en": "Enter duplicate name for '{profile}':"
+    "en": "Enter duplicate name for '{profile}':",
+    "zh-CN": "输入 '{profile}' 的副本名称:",
+    "zh-TW": "輸入 '{profile}' 的副本名稱:",
+    "ko": "'{profile}'의 복제 이름 입력:",
+    "es": "Ingrese el nombre de la copia de '{profile}':",
+    "fr": "Saisissez le nom de la copie de '{profile}' :",
+    "de": "Namen der Kopie von '{profile}' eingeben:",
+    "pt": "Digite o nome da cópia de '{profile}':",
+    "it": "Inserisci il nome della copia di '{profile}':"
   },
   "msg_duplicate_done": {
     "ja": "複製完了",
-    "en": "Duplication completed"
+    "en": "Duplication completed",
+    "zh-CN": "复制完成",
+    "zh-TW": "複製完成",
+    "ko": "복제 완료",
+    "es": "Duplicación completada",
+    "fr": "Duplication terminée",
+    "de": "Duplizieren abgeschlossen",
+    "pt": "Duplicação concluída",
+    "it": "Duplicazione completata"
   },
   "msg_profile_created": {
     "ja": "プロファイル '{profile}' を作成しました",
-    "en": "Profile '{profile}' created"
+    "en": "Profile '{profile}' created",
+    "zh-CN": "已创建配置文件 '{profile}'",
+    "zh-TW": "已建立設定檔 '{profile}'",
+    "ko": "프로필 '{profile}'을(를) 만들었습니다",
+    "es": "Se creó el perfil '{profile}'",
+    "fr": "Profil '{profile}' créé",
+    "de": "Profil '{profile}' erstellt",
+    "pt": "Perfil '{profile}' criado",
+    "it": "Profilo '{profile}' creato"
   },
   "warn_default_profile_delete": {
     "ja": "Defaultプロファイルは削除できません",
-    "en": "Default profile cannot be deleted"
+    "en": "Default profile cannot be deleted",
+    "zh-CN": "无法删除 Default 配置文件",
+    "zh-TW": "無法刪除 Default 設定檔",
+    "ko": "Default 프로필은 삭제할 수 없습니다",
+    "es": "El perfil Default no se puede eliminar",
+    "fr": "Le profil Default ne peut pas être supprimé",
+    "de": "Das Default-Profil kann nicht gelöscht werden",
+    "pt": "O perfil Default não pode ser excluído",
+    "it": "Il profilo Default non può essere eliminato"
   },
   "msg_profile_delete_confirm": {
     "ja": "プロファイル '{profile}' を削除しますか？",
-    "en": "Delete profile '{profile}'?"
+    "en": "Delete profile '{profile}'?",
+    "zh-CN": "要删除配置文件 '{profile}' 吗？",
+    "zh-TW": "要刪除設定檔 '{profile}' 嗎？",
+    "ko": "프로필 '{profile}'을(를) 삭제하시겠습니까?",
+    "es": "¿Eliminar el perfil '{profile}'?",
+    "fr": "Supprimer le profil '{profile}' ?",
+    "de": "Profil '{profile}' löschen?",
+    "pt": "Excluir o perfil '{profile}'?",
+    "it": "Eliminare il profilo '{profile}'?"
   },
   "dialog_shortcut_save_title": {
     "ja": "'{profile}' プロファイルのショートカットを保存",
-    "en": "Save shortcut for profile '{profile}'"
+    "en": "Save shortcut for profile '{profile}'",
+    "zh-CN": "保存 '{profile}' 配置文件的快捷方式",
+    "zh-TW": "儲存 '{profile}' 設定檔的捷徑",
+    "ko": "'{profile}' 프로필의 바로 가기 저장",
+    "es": "Guardar acceso directo del perfil '{profile}'",
+    "fr": "Enregistrer le raccourci du profil '{profile}'",
+    "de": "Verknüpfung für Profil '{profile}' speichern",
+    "pt": "Salvar atalho do perfil '{profile}'",
+    "it": "Salva collegamento per il profilo '{profile}'"
   },
   "filetype_shortcut": {
     "ja": "ショートカット (*.lnk)",
-    "en": "Shortcut (*.lnk)"
+    "en": "Shortcut (*.lnk)",
+    "zh-CN": "快捷方式 (*.lnk)",
+    "zh-TW": "捷徑 (*.lnk)",
+    "ko": "바로 가기 (*.lnk)",
+    "es": "Acceso directo (*.lnk)",
+    "fr": "Raccourci (*.lnk)",
+    "de": "Verknüpfung (*.lnk)",
+    "pt": "Atalho (*.lnk)",
+    "it": "Collegamento (*.lnk)"
   },
   "msg_shortcut_created_title": {
     "ja": "ショートカット作成完了",
-    "en": "Shortcut created"
+    "en": "Shortcut created",
+    "zh-CN": "快捷方式创建完成",
+    "zh-TW": "捷徑建立完成",
+    "ko": "바로 가기 만들기 완료",
+    "es": "Acceso directo creado",
+    "fr": "Raccourci créé",
+    "de": "Verknüpfung erstellt",
+    "pt": "Atalho criado",
+    "it": "Collegamento creato"
   },
   "msg_shortcut_created": {
     "ja": "プロファイル '{profile}' のショートカットを作成しました",
-    "en": "Shortcut for profile '{profile}' was created"
+    "en": "Shortcut for profile '{profile}' was created",
+    "zh-CN": "已创建配置文件 '{profile}' 的快捷方式",
+    "zh-TW": "已建立設定檔 '{profile}' 的捷徑",
+    "ko": "프로필 '{profile}'의 바로 가기를 만들었습니다",
+    "es": "Se creó el acceso directo del perfil '{profile}'",
+    "fr": "Le raccourci du profil '{profile}' a été créé",
+    "de": "Verknüpfung für Profil '{profile}' wurde erstellt",
+    "pt": "O atalho do perfil '{profile}' foi criado",
+    "it": "Il collegamento per il profilo '{profile}' è stato creato"
   },
   "error_shortcut_creation": {
     "ja": "ショートカット作成エラー: {e}",
-    "en": "Shortcut creation error: {e}"
+    "en": "Shortcut creation error: {e}",
+    "zh-CN": "创建快捷方式错误: {e}",
+    "zh-TW": "建立捷徑錯誤: {e}",
+    "ko": "바로 가기 만들기 오류: {e}",
+    "es": "Error al crear el acceso directo: {e}",
+    "fr": "Erreur de création du raccourci : {e}",
+    "de": "Fehler beim Erstellen der Verknüpfung: {e}",
+    "pt": "Erro ao criar o atalho: {e}",
+    "it": "Errore di creazione del collegamento: {e}"
   },
   "error_shortcut_failed": {
     "ja": "ショートカット作成に失敗しました: {e}",
-    "en": "Failed to create shortcut: {e}"
+    "en": "Failed to create shortcut: {e}",
+    "zh-CN": "创建快捷方式失败: {e}",
+    "zh-TW": "建立捷徑失敗: {e}",
+    "ko": "바로 가기 만들기에 실패했습니다: {e}",
+    "es": "No se pudo crear el acceso directo: {e}",
+    "fr": "Échec de la création du raccourci : {e}",
+    "de": "Verknüpfung konnte nicht erstellt werden: {e}",
+    "pt": "Não foi possível criar o atalho: {e}",
+    "it": "Impossibile creare il collegamento: {e}"
   },
   "msg_pywin32_missing": {
     "ja": "pywin32がインストールされていないため、バッチファイルを作成しました\nファイル: {path}",
-    "en": "pywin32 is not installed. A batch file has been created.\nFile: {path}"
+    "en": "pywin32 is not installed. A batch file has been created.\nFile: {path}",
+    "zh-CN": "由于未安装 pywin32，已创建批处理文件\n文件: {path}",
+    "zh-TW": "由於未安裝 pywin32，已建立批次檔\n檔案: {path}",
+    "ko": "pywin32가 설치되어 있지 않아 배치 파일을 만들었습니다\n파일: {path}",
+    "es": "pywin32 no está instalado, por lo que se creó un archivo por lotes\nArchivo: {path}",
+    "fr": "pywin32 n'est pas installé. Un fichier batch a été créé.\nFichier : {path}",
+    "de": "pywin32 ist nicht installiert. Eine Batchdatei wurde erstellt.\nDatei: {path}",
+    "pt": "O pywin32 não está instalado. Um arquivo em lote foi criado.\nArquivo: {path}",
+    "it": "pywin32 non è installato. È stato creato un file batch.\nFile: {path}"
   },
   "dialog_backup_title": {
     "ja": "プロファイル設定のバックアップ",
-    "en": "Profile settings backup"
+    "en": "Profile settings backup",
+    "zh-CN": "备份配置文件设置",
+    "zh-TW": "備份設定檔設定",
+    "ko": "프로필 설정 백업",
+    "es": "Copia de seguridad de la configuración de perfiles",
+    "fr": "Sauvegarde des paramètres de profil",
+    "de": "Sicherung der Profileinstellungen",
+    "pt": "Backup das configurações de perfil",
+    "it": "Backup delle impostazioni del profilo"
   },
   "filetype_json": {
     "ja": "JSON ファイル (*.json);;すべてのファイル (*)",
-    "en": "JSON files (*.json);;All files (*)"
+    "en": "JSON files (*.json);;All files (*)",
+    "zh-CN": "JSON 文件 (*.json);;所有文件 (*)",
+    "zh-TW": "JSON 檔案 (*.json);;所有檔案 (*)",
+    "ko": "JSON 파일 (*.json);;모든 파일 (*)",
+    "es": "Archivos JSON (*.json);;Todos los archivos (*)",
+    "fr": "Fichiers JSON (*.json);;Tous les fichiers (*)",
+    "de": "JSON-Dateien (*.json);;Alle Dateien (*)",
+    "pt": "Arquivos JSON (*.json);;Todos os arquivos (*)",
+    "it": "File JSON (*.json);;Tutti i file (*)"
   },
   "msg_backup_done": {
     "ja": "バックアップ完了",
-    "en": "Backup completed"
+    "en": "Backup completed",
+    "zh-CN": "备份完成",
+    "zh-TW": "備份完成",
+    "ko": "백업 완료",
+    "es": "Copia de seguridad completada",
+    "fr": "Sauvegarde terminée",
+    "de": "Sicherung abgeschlossen",
+    "pt": "Backup concluído",
+    "it": "Backup completato"
   },
   "msg_backup_saved": {
     "ja": "プロファイル設定をバックアップしました\n\n保存先: {path}",
-    "en": "Profile settings backed up\n\nSaved to: {path}"
+    "en": "Profile settings backed up\n\nSaved to: {path}",
+    "zh-CN": "已备份配置文件设置\n\n保存位置: {path}",
+    "zh-TW": "已備份設定檔設定\n\n儲存位置: {path}",
+    "ko": "프로필 설정을 백업했습니다\n\n저장 위치: {path}",
+    "es": "Se hizo una copia de seguridad de la configuración de perfiles\n\nGuardada en: {path}",
+    "fr": "Paramètres de profil sauvegardés\n\nEnregistrés dans : {path}",
+    "de": "Profileinstellungen gesichert\n\nGespeichert unter: {path}",
+    "pt": "Configurações de perfil salvas em backup\n\nSalvo em: {path}",
+    "it": "Backup delle impostazioni del profilo eseguito\n\nSalvato in: {path}"
   },
   "error_profile_file_not_found": {
     "ja": "プロファイルファイルが見つかりません",
-    "en": "Profile file not found"
+    "en": "Profile file not found",
+    "zh-CN": "找不到配置文件",
+    "zh-TW": "找不到設定檔",
+    "ko": "프로필 파일을 찾을 수 없습니다",
+    "es": "No se encontró el archivo de perfil",
+    "fr": "Fichier de profil introuvable",
+    "de": "Profildatei nicht gefunden",
+    "pt": "Arquivo de perfil não encontrado",
+    "it": "File del profilo non trovato"
   },
   "dialog_backup_error_title": {
     "ja": "バックアップエラー",
-    "en": "Backup error"
+    "en": "Backup error",
+    "zh-CN": "备份错误",
+    "zh-TW": "備份錯誤",
+    "ko": "백업 오류",
+    "es": "Error de copia de seguridad",
+    "fr": "Erreur de sauvegarde",
+    "de": "Sicherungsfehler",
+    "pt": "Erro de backup",
+    "it": "Errore di backup"
   },
   "error_backup_failed": {
     "ja": "バックアップに失敗しました:\n{e}",
-    "en": "Backup failed:\n{e}"
+    "en": "Backup failed:\n{e}",
+    "zh-CN": "备份失败:\n{e}",
+    "zh-TW": "備份失敗:\n{e}",
+    "ko": "백업에 실패했습니다:\n{e}",
+    "es": "La copia de seguridad falló:\n{e}",
+    "fr": "Échec de la sauvegarde :\n{e}",
+    "de": "Sicherung fehlgeschlagen:\n{e}",
+    "pt": "O backup falhou:\n{e}",
+    "it": "Backup non riuscito:\n{e}"
   },
   "dialog_restore_title": {
     "ja": "プロファイル設定のリストア",
-    "en": "Restore profile settings"
+    "en": "Restore profile settings",
+    "zh-CN": "还原配置文件设置",
+    "zh-TW": "還原設定檔設定",
+    "ko": "프로필 설정 복원",
+    "es": "Restaurar la configuración de perfiles",
+    "fr": "Restaurer les paramètres de profil",
+    "de": "Profileinstellungen wiederherstellen",
+    "pt": "Restaurar configurações de perfil",
+    "it": "Ripristina impostazioni del profilo"
   },
   "dialog_restore_confirm_title": {
     "ja": "リストア確認",
-    "en": "Restore confirmation"
+    "en": "Restore confirmation",
+    "zh-CN": "还原确认",
+    "zh-TW": "還原確認",
+    "ko": "복원 확인",
+    "es": "Confirmar restauración",
+    "fr": "Confirmation de restauration",
+    "de": "Wiederherstellung bestätigen",
+    "pt": "Confirmação de restauração",
+    "it": "Conferma ripristino"
   },
   "msg_restore_confirm": {
     "ja": "現在のプロファイル設定がすべて置き換えられます\n続行しますか？\n\n※現在の設定は失われます事前にバックアップを取ることをお勧めします",
-    "en": "All current profile settings will be replaced\nContinue?\n\nNote: Current settings will be lost. It is recommended to create a backup first"
+    "en": "All current profile settings will be replaced\nContinue?\n\nNote: Current settings will be lost. It is recommended to create a backup first",
+    "zh-CN": "当前配置文件设置将全部被替换\n要继续吗？\n\n※当前设置将丢失，建议事先备份",
+    "zh-TW": "目前的設定檔設定將全部被取代\n要繼續嗎？\n\n※目前設定將遺失，建議事先備份",
+    "ko": "현재 프로필 설정이 모두 교체됩니다\n계속하시겠습니까?\n\n※현재 설정은 사라집니다. 사전에 백업해 두시기를 권장합니다",
+    "es": "Toda la configuración de perfiles actual será reemplazada\n¿Desea continuar?\n\nNota: La configuración actual se perderá. Se recomienda hacer antes una copia de seguridad",
+    "fr": "Tous les paramètres de profil actuels seront remplacés\nContinuer ?\n\nRemarque : les paramètres actuels seront perdus. Il est recommandé de créer d'abord une sauvegarde",
+    "de": "Alle aktuellen Profileinstellungen werden ersetzt\nFortfahren?\n\nHinweis: Aktuelle Einstellungen gehen verloren. Eine vorherige Sicherung wird empfohlen",
+    "pt": "Todas as configurações de perfil atuais serão substituídas\nContinuar?\n\nObs.: As configurações atuais serão perdidas. Recomenda-se fazer um backup antes",
+    "it": "Tutte le impostazioni del profilo attuali saranno sostituite\nContinuare?\n\nNota: le impostazioni attuali andranno perse. Si consiglia di creare prima un backup"
   },
   "msg_restore_done_title": {
     "ja": "リストア完了",
-    "en": "Restore completed"
+    "en": "Restore completed",
+    "zh-CN": "还原完成",
+    "zh-TW": "還原完成",
+    "ko": "복원 완료",
+    "es": "Restauración completada",
+    "fr": "Restauration terminée",
+    "de": "Wiederherstellung abgeschlossen",
+    "pt": "Restauração concluída",
+    "it": "Ripristino completato"
   },
   "msg_restore_done": {
     "ja": "プロファイル設定をリストアしました\n\n変更を反映するには、アプリケーションを再起動してください",
-    "en": "Profile settings restored\n\nPlease restart the application to apply changes"
+    "en": "Profile settings restored\n\nPlease restart the application to apply changes",
+    "zh-CN": "已还原配置文件设置\n\n要使更改生效，请重新启动应用程序",
+    "zh-TW": "已還原設定檔設定\n\n要使變更生效，請重新啟動應用程式",
+    "ko": "프로필 설정을 복원했습니다\n\n변경 사항을 반영하려면 애플리케이션을 다시 시작해 주세요",
+    "es": "Se restauró la configuración de perfiles\n\nReinicie la aplicación para aplicar los cambios",
+    "fr": "Paramètres de profil restaurés\n\nVeuillez redémarrer l'application pour appliquer les changements",
+    "de": "Profileinstellungen wiederhergestellt\n\nBitte starten Sie die Anwendung neu, um die Änderungen zu übernehmen",
+    "pt": "Configurações de perfil restauradas\n\nReinicie o aplicativo para aplicar as alterações",
+    "it": "Impostazioni del profilo ripristinate\n\nRiavvia l'applicazione per applicare le modifiche"
   },
   "error_invalid_backup_file": {
     "ja": "選択されたファイルは有効なバックアップファイルではありません",
-    "en": "Selected file is not a valid backup file"
+    "en": "Selected file is not a valid backup file",
+    "zh-CN": "所选文件不是有效的备份文件",
+    "zh-TW": "所選檔案不是有效的備份檔案",
+    "ko": "선택한 파일은 유효한 백업 파일이 아닙니다",
+    "es": "El archivo seleccionado no es una copia de seguridad válida",
+    "fr": "Le fichier sélectionné n'est pas une sauvegarde valide",
+    "de": "Die ausgewählte Datei ist keine gültige Sicherungsdatei",
+    "pt": "O arquivo selecionado não é um arquivo de backup válido",
+    "it": "Il file selezionato non è un file di backup valido"
   },
   "dialog_restore_error_title": {
     "ja": "リストアエラー",
-    "en": "Restore error"
+    "en": "Restore error",
+    "zh-CN": "还原错误",
+    "zh-TW": "還原錯誤",
+    "ko": "복원 오류",
+    "es": "Error de restauración",
+    "fr": "Erreur de restauration",
+    "de": "Wiederherstellungsfehler",
+    "pt": "Erro de restauração",
+    "it": "Errore di ripristino"
   },
   "error_restore_failed": {
     "ja": "リストアに失敗しました:\n{e}",
-    "en": "Restore failed:\n{e}"
+    "en": "Restore failed:\n{e}",
+    "zh-CN": "还原失败:\n{e}",
+    "zh-TW": "還原失敗:\n{e}",
+    "ko": "복원에 실패했습니다:\n{e}",
+    "es": "La restauración falló:\n{e}",
+    "fr": "Échec de la restauration :\n{e}",
+    "de": "Wiederherstellung fehlgeschlagen:\n{e}",
+    "pt": "A restauração falhou:\n{e}",
+    "it": "Ripristino non riuscito:\n{e}"
   },
   "dialog_folder_select": {
     "ja": "画像フォルダの選択",
-    "en": "Select image folder"
+    "en": "Select image folder",
+    "zh-CN": "选择图片文件夹",
+    "zh-TW": "選取圖片資料夾",
+    "ko": "이미지 폴더 선택",
+    "es": "Seleccionar carpeta de imágenes",
+    "fr": "Sélectionner un dossier d'images",
+    "de": "Bildordner auswählen",
+    "pt": "Selecionar pasta de imagens",
+    "it": "Seleziona cartella di immagini"
   },
-    "warning_folder_duplicate": {
+  "warning_folder_duplicate": {
     "ja": "そのフォルダは既に追加されています",
-    "en": "This folder has already been added"
+    "en": "This folder has already been added",
+    "zh-CN": "该文件夹已添加",
+    "zh-TW": "該資料夾已加入",
+    "ko": "해당 폴더는 이미 추가되어 있습니다",
+    "es": "Esa carpeta ya se agregó",
+    "fr": "Ce dossier a déjà été ajouté",
+    "de": "Dieser Ordner wurde bereits hinzugefügt",
+    "pt": "Esta pasta já foi adicionada",
+    "it": "Questa cartella è già stata aggiunta"
   },
   "dialog_font_select": {
     "ja": "フォントの選択",
-    "en": "Select font"
+    "en": "Select font",
+    "zh-CN": "选择字体",
+    "zh-TW": "選取字型",
+    "ko": "글꼴 선택",
+    "es": "Seleccionar fuente",
+    "fr": "Sélectionner une police",
+    "de": "Schriftart auswählen",
+    "pt": "Selecionar fonte",
+    "it": "Seleziona carattere"
   },
   "error_profile_not_loaded": {
     "ja": "プロファイルがロードされていません",
-    "en": "Profile has not been loaded"
+    "en": "Profile has not been loaded",
+    "zh-CN": "尚未加载配置文件",
+    "zh-TW": "尚未載入設定檔",
+    "ko": "프로필이 로드되지 않았습니다",
+    "es": "El perfil no se ha cargado",
+    "fr": "Le profil n'a pas été chargé",
+    "de": "Profil wurde nicht geladen",
+    "pt": "O perfil não foi carregado",
+    "it": "Il profilo non è stato caricato"
   },
   "error_image_list_failed": {
     "ja": "フォルダ: {folder} の画像リストアップ中にエラーが発生しました: {e}",
-    "en": "Error listing images in folder: {folder}: {e}"
+    "en": "Error listing images in folder: {folder}: {e}",
+    "zh-CN": "列出文件夹 {folder} 中的图片时发生错误: {e}",
+    "zh-TW": "列出資料夾 {folder} 中的圖片時發生錯誤: {e}",
+    "ko": "폴더: {folder}의 이미지 목록을 가져오는 중 오류가 발생했습니다: {e}",
+    "es": "Se produjo un error al enumerar las imágenes de la carpeta: {folder}: {e}",
+    "fr": "Erreur lors de l'énumération des images du dossier : {folder} : {e}",
+    "de": "Fehler beim Auflisten der Bilder im Ordner: {folder}: {e}",
+    "pt": "Erro ao listar as imagens da pasta: {folder}: {e}",
+    "it": "Errore durante l'elenco delle immagini nella cartella: {folder}: {e}"
   },
   "warning_no_images_found": {
     "ja": "表示する画像ファイルが見つかりませんフォルダ設定を確認してください",
-    "en": "No image files found, Please check folder settings"
+    "en": "No image files found, Please check folder settings",
+    "zh-CN": "找不到要显示的图片文件，请检查文件夹设置",
+    "zh-TW": "找不到要顯示的圖片檔案，請檢查資料夾設定",
+    "ko": "표시할 이미지 파일을 찾을 수 없습니다. 폴더 설정을 확인해 주세요",
+    "es": "No se encontraron archivos de imagen para mostrar. Compruebe la configuración de carpetas",
+    "fr": "Aucun fichier image trouvé. Vérifiez les paramètres de dossier",
+    "de": "Keine Bilddateien gefunden. Bitte prüfen Sie die Ordnereinstellungen",
+    "pt": "Nenhum arquivo de imagem encontrado. Verifique as configurações de pasta",
+    "it": "Nessun file immagine trovato. Controlla le impostazioni della cartella"
   },
   "error_slideshow_window_missing": {
     "ja": "SlideShowWindowクラスが未定義ですスライドショーを開始できません",
-    "en": "SlideShowWindow class is not defined, Cannot start slideshow"
+    "en": "SlideShowWindow class is not defined, Cannot start slideshow",
+    "zh-CN": "SlideShowWindow 类未定义，无法开始幻灯片放映",
+    "zh-TW": "SlideShowWindow 類別未定義，無法開始投影片放映",
+    "ko": "SlideShowWindow 클래스가 정의되지 않았습니다. 슬라이드쇼를 시작할 수 없습니다",
+    "es": "La clase SlideShowWindow no está definida. No se puede iniciar la presentación",
+    "fr": "La classe SlideShowWindow n'est pas définie. Impossible de démarrer le diaporama",
+    "de": "SlideShowWindow-Klasse ist nicht definiert. Diashow kann nicht gestartet werden",
+    "pt": "A classe SlideShowWindow não está definida. Não é possível iniciar a apresentação",
+    "it": "La classe SlideShowWindow non è definita. Impossibile avviare la presentazione"
   },
   "error_slideshow_start_failed": {
     "ja": "スライドショーの開始に失敗しました:\n{e}",
-    "en": "Failed to start slideshow:\n{e}"
+    "en": "Failed to start slideshow:\n{e}",
+    "zh-CN": "开始幻灯片放映失败:\n{e}",
+    "zh-TW": "開始投影片放映失敗:\n{e}",
+    "ko": "슬라이드쇼 시작에 실패했습니다:\n{e}",
+    "es": "No se pudo iniciar la presentación:\n{e}",
+    "fr": "Échec du démarrage du diaporama :\n{e}",
+    "de": "Diashow konnte nicht gestartet werden:\n{e}",
+    "pt": "Não foi possível iniciar a apresentação:\n{e}",
+    "it": "Impossibile avviare la presentazione:\n{e}"
   },
   "tray_system": {
     "ja": "システムトレイ",
-    "en": "System tray"
+    "en": "System tray",
+    "zh-CN": "系统托盘",
+    "zh-TW": "系統匣",
+    "ko": "시스템 트레이",
+    "es": "Bandeja del sistema",
+    "fr": "Zone de notification",
+    "de": "System-Tray",
+    "pt": "Bandeja do sistema",
+    "it": "Area di notifica"
   },
   "tray_not_available": {
     "ja": "システムトレイが利用できません",
-    "en": "System tray is not available"
+    "en": "System tray is not available",
+    "zh-CN": "系统托盘不可用",
+    "zh-TW": "系統匣無法使用",
+    "ko": "시스템 트레이를 사용할 수 없습니다",
+    "es": "La bandeja del sistema no está disponible",
+    "fr": "La zone de notification n'est pas disponible",
+    "de": "System-Tray ist nicht verfügbar",
+    "pt": "A bandeja do sistema não está disponível",
+    "it": "L'area di notifica non è disponibile"
   },
-    "tray_profile_switch": {
+  "tray_profile_switch": {
     "ja": "プロファイル切り替え",
-    "en": "Switch profile"
+    "en": "Switch profile",
+    "zh-CN": "切换配置文件",
+    "zh-TW": "切換設定檔",
+    "ko": "프로필 전환",
+    "es": "Cambiar perfil",
+    "fr": "Changer de profil",
+    "de": "Profil wechseln",
+    "pt": "Alternar perfil",
+    "it": "Cambia profilo"
   },
   "tray_pause_resume": {
     "ja": "一時停止/再開",
-    "en": "Pause/Resume"
+    "en": "Pause/Resume",
+    "zh-CN": "暂停/继续",
+    "zh-TW": "暫停/繼續",
+    "ko": "일시 정지/계속",
+    "es": "Pausar/Reanudar",
+    "fr": "Pause/Reprise",
+    "de": "Pause/Fortsetzen",
+    "pt": "Pausar/Retomar",
+    "it": "Pausa/Riprendi"
   },
   "tray_exit": {
     "ja": "終了",
-    "en": "Exit"
+    "en": "Exit",
+    "zh-CN": "退出",
+    "zh-TW": "結束",
+    "ko": "종료",
+    "es": "Salir",
+    "fr": "Quitter",
+    "de": "Beenden",
+    "pt": "Sair",
+    "it": "Esci"
   },
   "log_no_images_show_window": {
     "ja": "画像ファイルが見つかりませんが、スライドショーウィンドウを表示します",
-    "en": "No images found, but showing slideshow window"
+    "en": "No images found, but showing slideshow window",
+    "zh-CN": "找不到图片文件，但将显示幻灯片放映窗口",
+    "zh-TW": "找不到圖片檔案，但將顯示投影片放映視窗",
+    "ko": "이미지 파일을 찾을 수 없지만 슬라이드쇼 창을 표시합니다",
+    "es": "No se encontraron archivos de imagen, pero se mostrará la ventana de la presentación",
+    "fr": "Aucune image trouvée, mais affichage de la fenêtre du diaporama",
+    "de": "Keine Bilder gefunden, Diashow-Fenster wird aber angezeigt",
+    "pt": "Nenhuma imagem encontrada, mas exibindo a janela da apresentação",
+    "it": "Nessuna immagine trovata, ma visualizzazione della finestra della presentazione"
   },
   "error_profile_name_missing": {
     "ja": "エラー: プロファイル名が指定されていません",
-    "en": "Error: Profile name is not specified"
+    "en": "Error: Profile name is not specified",
+    "zh-CN": "错误：未指定配置文件名称",
+    "zh-TW": "錯誤：未指定設定檔名稱",
+    "ko": "오류: 프로필 이름이 지정되지 않았습니다",
+    "es": "Error: No se especificó el nombre del perfil",
+    "fr": "Erreur : aucun nom de profil spécifié",
+    "de": "Fehler: Kein Profilname angegeben",
+    "pt": "Erro: o nome do perfil não foi especificado",
+    "it": "Errore: nome del profilo non specificato"
   },
-    "tab_general": {
+  "tab_general": {
     "ja": "全般",
-    "en": "General"
+    "en": "General",
+    "zh-CN": "常规",
+    "zh-TW": "一般",
+    "ko": "일반",
+    "es": "General",
+    "fr": "Général",
+    "de": "Allgemein",
+    "pt": "Geral",
+    "it": "Generale"
   },
   "tab_display": {
     "ja": "表示",
-    "en": "Display"
+    "en": "Display",
+    "zh-CN": "显示",
+    "zh-TW": "顯示",
+    "ko": "표시",
+    "es": "Pantalla",
+    "fr": "Affichage",
+    "de": "Anzeige",
+    "pt": "Exibição",
+    "it": "Visualizzazione"
   },
   "tab_effect": {
     "ja": "エフェクト",
-    "en": "Effects"
+    "en": "Effects",
+    "zh-CN": "效果",
+    "zh-TW": "特效",
+    "ko": "효과",
+    "es": "Efectos",
+    "fr": "Effets",
+    "de": "Effekte",
+    "pt": "Efeitos",
+    "it": "Effetti"
   },
   "tab_info": {
     "ja": "情報",
-    "en": "Info"
+    "en": "Info",
+    "zh-CN": "信息",
+    "zh-TW": "資訊",
+    "ko": "정보",
+    "es": "Info",
+    "fr": "Infos",
+    "de": "Info",
+    "pt": "Informações",
+    "it": "Info"
   },
   "label_ken_burns_type": {
-  "ja": "種類",
-  "en": "Type"
+    "ja": "種類",
+    "en": "Type",
+    "zh-CN": "类型",
+    "zh-TW": "類型",
+    "ko": "종류",
+    "es": "Tipo",
+    "fr": "Type",
+    "de": "Typ",
+    "pt": "Tipo",
+    "it": "Tipo"
   },
   "note_ken_edge_scan_disabled": {
     "ja": "edge_scan はパン＆スキャン表示時のみ有効です",
-    "en": "edge_scan is available only when using Crop to fill"
+    "en": "edge_scan is available only when using Crop to fill",
+    "zh-CN": "edge_scan 仅在裁剪填充显示时有效",
+    "zh-TW": "edge_scan 僅在裁切填滿顯示時有效",
+    "ko": "edge_scan은 팬 앤 스캔 표시 시에만 유효합니다",
+    "es": "edge_scan solo está disponible con Recortar",
+    "fr": "edge_scan n'est disponible qu'avec Rogner et remplir",
+    "de": "edge_scan ist nur mit Zuschneiden verfügbar",
+    "pt": "edge_scan está disponível apenas ao usar Preencher (cortar)",
+    "it": "edge_scan è disponibile solo con Riempi (ritaglia)"
   },
   "effect_grid": {
     "ja": "グリッド",
-    "en": "Grid"
+    "en": "Grid",
+    "zh-CN": "网格",
+    "zh-TW": "格線",
+    "ko": "그리드",
+    "es": "Cuadrícula",
+    "fr": "Grille",
+    "de": "Raster",
+    "pt": "Grade",
+    "it": "Griglia"
   },
   "tooltip_grid": {
     "ja": "画像を5×5の小さな領域に分けて、ランダム順に次の画像へ切り替えます",
-    "en": "Reveals the next image through a randomized 5x5 grid"
+    "en": "Reveals the next image through a randomized 5x5 grid",
+    "zh-CN": "将图片分成 5×5 的小区域，以随机顺序切换到下一张图片",
+    "zh-TW": "將圖片分成 5×5 的小區域，以隨機順序切換到下一張圖片",
+    "ko": "이미지를 5×5의 작은 영역으로 나누어 무작위 순서로 다음 이미지로 전환합니다",
+    "es": "Divide la imagen en pequeñas zonas de 5×5 y pasa a la siguiente en orden aleatorio",
+    "fr": "Révèle l'image suivante via une grille 5×5 aléatoire",
+    "de": "Blendet das nächste Bild über ein zufälliges 5×5-Raster ein",
+    "pt": "Revela a próxima imagem por meio de uma grade 5×5 em ordem aleatória",
+    "it": "Rivela l'immagine successiva tramite una griglia 5×5 in ordine casuale"
   },
   "effect_shutter": {
     "ja": "シャッター",
-    "en": "Shutter"
+    "en": "Shutter",
+    "zh-CN": "百叶窗",
+    "zh-TW": "百葉窗",
+    "ko": "셔터",
+    "es": "Obturador",
+    "fr": "Volets",
+    "de": "Lamellen",
+    "pt": "Persianas",
+    "it": "Veneziana"
   },
   "tooltip_shutter": {
     "ja": "縦方向の帯が順に開いて、次の画像を表示します",
-    "en": "Reveals the next image through vertical shutter bands"
+    "en": "Reveals the next image through vertical shutter bands",
+    "zh-CN": "纵向条带依次打开，显示下一张图片",
+    "zh-TW": "縱向條帶依序開啟，顯示下一張圖片",
+    "ko": "세로 방향 띠가 차례로 열리며 다음 이미지를 표시합니다",
+    "es": "Las bandas verticales se abren en orden para mostrar la siguiente imagen",
+    "fr": "Révèle l'image suivante via des bandes verticales",
+    "de": "Blendet das nächste Bild über vertikale Lamellen ein",
+    "pt": "Revela a próxima imagem por meio de faixas verticais que se abrem em sequência",
+    "it": "Rivela l'immagine successiva tramite bande verticali che si aprono in sequenza"
+  },
+  "effect_spiral": {
+    "ja": "スパイラル",
+    "en": "Spiral",
+    "zh-CN": "螺旋",
+    "zh-TW": "螺旋",
+    "ko": "스파이럴",
+    "es": "Espiral",
+    "fr": "Spirale",
+    "de": "Spirale",
+    "pt": "Espiral",
+    "it": "Spirale"
+  },
+  "tooltip_spiral": {
+    "ja": "次の画像がゆっくり回転しながら少し拡大し、フェードインします",
+    "en": "The next image gently rotates, enlarges slightly, and fades in",
+    "zh-CN": "下一张图片缓慢旋转并略微放大，同时淡入",
+    "zh-TW": "下一張圖片緩慢旋轉並略微放大，同時淡入",
+    "ko": "다음 이미지가 천천히 회전하면서 조금 확대되고 페이드인됩니다",
+    "es": "La siguiente imagen gira lentamente, se agranda un poco y aparece con un fundido",
+    "fr": "L'image suivante pivote doucement, s'agrandit légèrement et apparaît en fondu",
+    "de": "Das nächste Bild dreht sich sanft, wird etwas größer und blendet ein",
+    "pt": "A próxima imagem gira suavemente, aumenta um pouco e aparece gradualmente",
+    "it": "L'immagine successiva ruota delicatamente, si ingrandisce leggermente e appare in dissolvenza"
+  },
+  "status_loading_images": {
+    "ja": "画像を読み込み中... {current}/{total}",
+    "en": "Loading images... {current}/{total}",
+    "zh-CN": "正在加载图片... {current}/{total}",
+    "zh-TW": "正在載入圖片... {current}/{total}",
+    "ko": "이미지를 불러오는 중... {current}/{total}",
+    "es": "Cargando imágenes... {current}/{total}",
+    "fr": "Chargement des images... {current}/{total}",
+    "de": "Bilder werden geladen... {current}/{total}",
+    "pt": "Carregando imagens... {current}/{total}",
+    "it": "Caricamento immagini... {current}/{total}"
+  },
+  "title_save_error": {
+    "ja": "保存エラー",
+    "en": "Save Error",
+    "zh-CN": "保存错误",
+    "zh-TW": "儲存錯誤",
+    "ko": "저장 오류",
+    "es": "Error al guardar",
+    "fr": "Erreur d'enregistrement",
+    "de": "Speicherfehler",
+    "pt": "Erro ao salvar",
+    "it": "Errore di salvataggio"
+  },
+  "status_preparing": {
+    "ja": "準備中...",
+    "en": "Preparing...",
+    "zh-CN": "正在准备...",
+    "zh-TW": "正在準備...",
+    "ko": "준비 중...",
+    "es": "Preparando...",
+    "fr": "Préparation...",
+    "de": "Wird vorbereitet...",
+    "pt": "Preparando...",
+    "it": "Preparazione..."
   }
 }

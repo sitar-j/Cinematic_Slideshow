@@ -205,3 +205,31 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Cinematic Slideshow: repository build spec is tracked on purpose
+# (the generic PyInstaller section above ignores *.spec)
+!cinematic-slideshow.spec
+
+# Cinematic Slideshow: local-only files, never in the repository
+# Profiles contain local folder paths and only make sense on that PC
+profiles.json
+CinematicSlideshow_Backup_*.json
+# Sample / test images
+/test/
+cinematic_slideshow_concept*.png
+# Local development environment and old copies
+venv310/
+_old/
+pkg/
+Cinematic Slideshow.py
+Cinematic Slideshow.spec
+# Local copy / backup variants (Explorer copies, manual backups)
+* - コピー*.py
+*のコピー*.py
+* - Copy*.py
+*_copy.py
+*_backup.py
+*_old.py
+*.py.bak
+*.bak
+*~
