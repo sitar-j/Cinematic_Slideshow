@@ -1,0 +1,122 @@
+name: Build Cinematic Slideshow
+
+# Build only. This workflow never creates a GitHub Release:
+# the result is an Actions artifact, checked by hand before any release.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # Existing release tags have no "v" prefix (1.0, 1.1, ..., 2.4).
+    tags: ["[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # Same series as the local venv310 development environment.
+          python-version: "3.10"
+          cache: pip
+
+      - name: Refuse local-only files
+        shell: pwsh
+        run: |
+          $forbidden = @(
+            "profiles.json",
+            "test",
+            "cinematic_slideshow_concept1.png",
+            "cinematic_slideshow_concept2.png"
+          )
+          foreach ($path in $forbidden) {
+            if (Test-Path -LiteralPath $path) {
+              throw "Local-only file must not be in the repository: $path"
+            }
+          }
+          $backups = Get-ChildItem -File -Filter "CinematicSlideshow_Backup_*.json"
+          if ($backups) {
+            throw "Profile backup must not be in the repository: $($backups[0].Name)"
+          }
+          $copies = Get-ChildItem -File | Where-Object {
+            $_.Name -like "* - コピー*.py" -or
+            $_.Name -like "*のコピー*.py" -or
+            $_.Name -like "* - Copy*.py" -or
+            $_.Name -like "*_copy.py" -or
+            $_.Name -like "*_backup.py" -or
+            $_.Name -like "*_old.py" -or
+            $_.Name -like "*.bak" -or
+            $_.Name -eq "Cinematic Slideshow.py"
+          }
+          if ($copies) {
+            throw "Local copy must not be in the repository: $($copies[0].Name)"
+          }
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "PyInstaller==6.11.1"
+          python -m pip list
+
+      - name: Check sources
+        shell: pwsh
+        run: |
+          python -m py_compile main.py
+          python -m json.tool locales.json > $null
+          if ($LASTEXITCODE -ne 0) { throw "locales.json is not valid JSON" }
+
+      - name: Build (Windows, onedir)
+        shell: pwsh
+        run: pyinstaller --noconfirm --clean "cinematic-slideshow.spec"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $app = "pkg\Cinematic Slideshow"
+          New-Item -ItemType Directory -Force -Path "pkg" | Out-Null
+          Copy-Item -Recurse -LiteralPath "dist\Cinematic Slideshow" -Destination "pkg"
+
+          # Frozen code reads locales.json from sys._MEIPASS (_internal,
+          # bundled by the spec), but looks for icon.ico next to the exe.
+          Copy-Item -LiteralPath "icon.ico" -Destination $app
+          Copy-Item -LiteralPath "README.md" -Destination $app
+          Copy-Item -LiteralPath "LICENSE" -Destination $app
+
+          $required = @(
+            "$app\Cinematic Slideshow.exe",
+            "$app\_internal\locales.json",
+            "$app\icon.ico",
+            "$app\README.md",
+            "$app\LICENSE"
+          )
+          foreach ($path in $required) {
+            if (-not (Test-Path -LiteralPath $path)) {
+              throw "Missing from package: $path"
+            }
+          }
+
+          $leaked = Get-ChildItem -Recurse -Force -LiteralPath "pkg" |
+            Where-Object {
+              $_.Name -eq "profiles.json" -or
+              $_.Name -like "CinematicSlideshow_Backup_*.json" -or
+              $_.Name -like "cinematic_slideshow_concept*.png"
+            }
+          if ($leaked) {
+            throw "Local-only file leaked into package: $($leaked[0].FullName)"
+          }
+
+          Get-ChildItem -LiteralPath $app | Select-Object Name, Length
+
+      # upload-artifact zips this folder itself, so no inner zip is made.
+      # Downloading the artifact gives one zip containing
+      # "Cinematic Slideshow\"; rename that zip for a release if wanted.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cinematic-Slideshow-Win-${{ github.ref_name }}
+          path: pkg/
+          if-no-files-found: error
