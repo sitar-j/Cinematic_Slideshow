@@ -36,6 +36,8 @@
 
 #### Mouse（マウス）
 - Right-click（右クリック）: Display context menu（コンテキストメニュー表示）
+- Drag in fullscreen mode（全画面モードでドラッグ）: Drag the slideshow onto another monitor and release to move it there, still in fullscreen（別のモニターへドラッグして離すと、全画面のままそのモニターへ移動します）
+- Drag in window mode with the "Frame only" / "No frame" window frame style（ウィンドウモードで「枠のみ」/「枠なし」の場合のドラッグ）: Drag anywhere on the slideshow to move the window, and drag an edge or corner to resize it（スライドのどこをドラッグしてもウィンドウを移動でき、端や角のドラッグでサイズ変更できます）
 
 ### Supported Formats（対応フォーマット）
 - JPEG, PNG, BMP, GIF, WebP, TIFF, ICO, SVG, AVIF, JPEG2000

@@ -83,6 +83,30 @@
     "pt": "Configurações",
     "it": "Impostazioni"
   },
+  "menu_minimize": {
+    "ja": "最小化",
+    "en": "Minimize",
+    "zh-CN": "最小化",
+    "zh-TW": "最小化",
+    "ko": "최소화",
+    "es": "Minimizar",
+    "fr": "Réduire",
+    "de": "Minimieren",
+    "pt": "Minimizar",
+    "it": "Riduci a icona"
+  },
+  "drag_move_hint": {
+    "ja": "離すとここへ移動",
+    "en": "Release to move\nslideshow here",
+    "zh-CN": "松开即可将幻灯片移至此处",
+    "zh-TW": "放開即可將投影片移至此處",
+    "ko": "놓으면 슬라이드쇼가\n여기로 이동합니다",
+    "es": "Suelta para mover\nla presentación aquí",
+    "fr": "Relâchez pour déplacer\nle diaporama ici",
+    "de": "Loslassen, um die Diashow\nhierher zu verschieben",
+    "pt": "Solte para mover\na apresentação de slides para cá",
+    "it": "Rilascia per spostare\nqui la presentazione"
+  },
   "menu_open_in_explorer": {
     "ja": "エクスプローラーで開く",
     "en": "Open in Explorer",
@@ -2447,6 +2471,18 @@
     "pt": "Alternar perfil",
     "it": "Cambia profilo"
   },
+  "tray_show_slideshow": {
+    "ja": "スライドショーを表示",
+    "en": "Show Slideshow",
+    "zh-CN": "显示幻灯片",
+    "zh-TW": "顯示投影片",
+    "ko": "슬라이드쇼 표시",
+    "es": "Mostrar presentación",
+    "fr": "Afficher le diaporama",
+    "de": "Diashow anzeigen",
+    "pt": "Mostrar apresentação de slides",
+    "it": "Mostra presentazione"
+  },
   "tray_pause_resume": {
     "ja": "一時停止/再開",
     "en": "Pause/Resume",
@@ -2710,5 +2746,101 @@
     "de": "Eine neue Version ist verfügbar: {version}",
     "pt": "Uma nova versão está disponível: {version}",
     "it": "È disponibile una nuova versione: {version}"
+  },
+  "label_window_frame_style": {
+    "ja": "ウィンドウの枠",
+    "en": "Window frame",
+    "zh-CN": "窗口边框",
+    "zh-TW": "視窗邊框",
+    "ko": "창 테두리",
+    "es": "Marco de la ventana",
+    "fr": "Cadre de la fenêtre",
+    "de": "Fensterrahmen",
+    "pt": "Moldura da janela",
+    "it": "Cornice della finestra"
+  },
+  "tooltip_window_frame_style": {
+    "ja": "ウィンドウモードの枠の表示形式を選びます",
+    "en": "Choose the frame style for window mode",
+    "zh-CN": "选择窗口模式的边框显示样式",
+    "zh-TW": "選擇視窗模式的邊框顯示樣式",
+    "ko": "창 모드의 테두리 표시 형식을 선택합니다",
+    "es": "Elige el estilo de marco para el modo ventana",
+    "fr": "Choisissez le style de cadre pour le mode fenêtre",
+    "de": "Wählen Sie den Rahmenstil für den Fenstermodus",
+    "pt": "Escolha o estilo de moldura para o modo janela",
+    "it": "Scegli lo stile della cornice per la modalità finestra"
+  },
+  "tooltip_frame_drag_move": {
+    "ja": "画像ドラッグで移動できます",
+    "en": "Drag the image to move the window",
+    "zh-CN": "拖动图像即可移动窗口",
+    "zh-TW": "拖曳影像即可移動視窗",
+    "ko": "이미지를 드래그하면 창을 이동할 수 있습니다",
+    "es": "Arrastra la imagen para mover la ventana",
+    "fr": "Faites glisser l'image pour déplacer la fenêtre",
+    "de": "Ziehen Sie das Bild, um das Fenster zu verschieben",
+    "pt": "Arraste a imagem para mover a janela",
+    "it": "Trascina l'immagine per spostare la finestra"
+  },
+  "frame_style_titlebar": {
+    "ja": "タイトルバー＋枠",
+    "en": "Title bar + frame",
+    "zh-CN": "标题栏+边框",
+    "zh-TW": "標題列＋邊框",
+    "ko": "제목 표시줄 + 테두리",
+    "es": "Barra de título + marco",
+    "fr": "Barre de titre + cadre",
+    "de": "Titelleiste + Rahmen",
+    "pt": "Barra de título + moldura",
+    "it": "Barra del titolo + cornice"
+  },
+  "frame_style_border": {
+    "ja": "枠のみ",
+    "en": "Frame only",
+    "zh-CN": "仅边框",
+    "zh-TW": "僅邊框",
+    "ko": "테두리만",
+    "es": "Solo marco",
+    "fr": "Cadre uniquement",
+    "de": "Nur Rahmen",
+    "pt": "Somente moldura",
+    "it": "Solo cornice"
+  },
+  "frame_style_none": {
+    "ja": "枠なし",
+    "en": "No frame",
+    "zh-CN": "无边框",
+    "zh-TW": "無邊框",
+    "ko": "테두리 없음",
+    "es": "Sin marco",
+    "fr": "Sans cadre",
+    "de": "Kein Rahmen",
+    "pt": "Sem moldura",
+    "it": "Nessuna cornice"
+  },
+  "label_window_show_buttons": {
+    "ja": "最小化／閉じるボタンを表示する",
+    "en": "Show minimize/close buttons",
+    "zh-CN": "显示最小化/关闭按钮",
+    "zh-TW": "顯示最小化／關閉按鈕",
+    "ko": "최소화/닫기 버튼 표시",
+    "es": "Mostrar botones de minimizar/cerrar",
+    "fr": "Afficher les boutons réduire/fermer",
+    "de": "Schaltflächen zum Minimieren/Schließen anzeigen",
+    "pt": "Mostrar botões de minimizar/fechar",
+    "it": "Mostra i pulsanti di riduzione a icona/chiusura"
+  },
+  "tooltip_window_show_buttons": {
+    "ja": "タイトルバーの無い形式で、右上にマウスを合わせると最小化／閉じるボタンを表示します",
+    "en": "With a title-bar-less style, show minimize/close buttons when the mouse is over the top-right corner",
+    "zh-CN": "在无标题栏样式下，将鼠标移到右上角时显示最小化/关闭按钮",
+    "zh-TW": "在無標題列樣式下，將滑鼠移到右上角時顯示最小化／關閉按鈕",
+    "ko": "제목 표시줄이 없는 형식에서 오른쪽 위에 마우스를 올리면 최소화/닫기 버튼을 표시합니다",
+    "es": "Con un estilo sin barra de título, muestra los botones de minimizar/cerrar al pasar el ratón por la esquina superior derecha",
+    "fr": "Avec un style sans barre de titre, affiche les boutons réduire/fermer lorsque la souris est dans le coin supérieur droit",
+    "de": "Zeigt bei einem Stil ohne Titelleiste die Schaltflächen zum Minimieren/Schließen, wenn sich die Maus in der oberen rechten Ecke befindet",
+    "pt": "Com um estilo sem barra de título, mostra os botões de minimizar/fechar quando o mouse está no canto superior direito",
+    "it": "Con uno stile senza barra del titolo, mostra i pulsanti di riduzione a icona/chiusura quando il mouse si trova nell’angolo in alto a destra"
   }
 }

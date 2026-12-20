@@ -160,7 +160,7 @@ except ImportError:
     print("Warning: pillow-avif-plugin not installed. AVIF support disabled.")
 
 PROFILES_FILE = "profiles.json"
-APP_VERSION = "2.5"
+APP_VERSION = "2.6"
 UPDATE_FIELDS = (
     "update_last_check",
     "update_notified_version",
@@ -374,6 +374,11 @@ class SlideShowWindow(QtWidgets.QWidget):
     def showEvent(self, event):
         super().showEvent(event)
 
+        if not self._tool_style_applied:
+            self._tool_style_applied = True
+            if should_apply_tool_style(self.is_fullscreen_mode):
+                _apply_tool_window_style(self)
+
         if self.is_loading:
             return
 
@@ -444,6 +449,10 @@ class SlideShowWindow(QtWidgets.QWidget):
         window_width: int = 1280,
         window_height: int = 768,
         window_resizable: bool = True,
+        window_frame_style: str = "titlebar",
+        window_show_buttons: bool = False,
+        window_x: int = None,
+        window_y: int = None,
         stay_on_top: bool = True,
         interval_sec: int = 5,
         ken_burns_patterns: Dict[str, bool] = None,
@@ -517,6 +526,20 @@ class SlideShowWindow(QtWidgets.QWidget):
         self.window_width = window_width
         self.window_height = window_height
         self.window_resizable = window_resizable
+        self.window_frame_style = normalize_window_frame_style(window_frame_style)
+        self.window_show_buttons = bool(window_show_buttons)
+        self._btn_overlay_minimize = None
+        self._btn_overlay_close = None
+        self.stay_on_top = stay_on_top
+        self.is_fullscreen_mode = window_mode != "window"
+        self.position_save_callback = None
+        self._tool_style_applied = False
+        self._fs_drag_active = False
+        self._grab_cursor_active = False
+        self._win_resize_sides = (False, False, False, False)
+        self._win_resize_start_geometry = None
+        self._win_resize_start_global = None
+        self._drag_chip = None
 
         screens = QtWidgets.QApplication.screens()
         if monitor_index >= len(screens):
@@ -532,19 +555,61 @@ class SlideShowWindow(QtWidgets.QWidget):
             else:
                 flags = QtCore.Qt.Window
 
+            if self.window_frame_style in ("border", "none"):
+                flags |= QtCore.Qt.FramelessWindowHint
+
             self.setWindowFlags(flags)
             self.setWindowTitle(f"Cinematic Slideshow - {current_profile_name }")
+
+            if self.window_frame_style == "border":
+                # The frame is painted by the window itself: the view
+                # is inset by BORDER_FRAME_WIDTH on every side (see
+                # _layout_view) and the exposed ring shows this
+                # background, so all four sides get the same thickness.
+                # (The round-1/2 Win32 caption removal never achieved
+                # that: the top side kept the old caption thickness.)
+                # The colour follows the user's Windows accent colour
+                # (J's decision in round 4), with BORDER_FRAME_COLOR
+                # as the fallback when it cannot be read.
+                palette = self.palette()
+                palette.setColor(
+                    QtGui.QPalette.Window,
+                    QtGui.QColor(
+                        get_windows_accent_color() or BORDER_FRAME_COLOR
+                    ),
+                )
+                self.setPalette(palette)
+                self.setAutoFillBackground(True)
 
             if not window_resizable:
                 self.setFixedSize(window_width, window_height)
             else:
                 self.resize(window_width, window_height)
 
-            primary_screen = QtWidgets.QApplication.primaryScreen()
-            screen_center = primary_screen.geometry().center()
-            window_rect = QtCore.QRect(0, 0, window_width, window_height)
-            window_rect.moveCenter(screen_center)
-            self.move(window_rect.topLeft())
+            restored = False
+            if isinstance(window_x, int) and isinstance(window_y, int):
+                screen_geometries = [
+                    (g.x(), g.y(), g.width(), g.height())
+                    for g in (
+                        s.geometry() for s in QtWidgets.QApplication.screens()
+                    )
+                ]
+                if rect_intersects_any_screen(
+                    window_x,
+                    window_y,
+                    window_width,
+                    window_height,
+                    screen_geometries,
+                ):
+                    self.move(window_x, window_y)
+                    restored = True
+
+            if not restored:
+                primary_screen = QtWidgets.QApplication.primaryScreen()
+                screen_center = primary_screen.geometry().center()
+                window_rect = QtCore.QRect(0, 0, window_width, window_height)
+                window_rect.moveCenter(screen_center)
+                self.move(window_rect.topLeft())
         else:
 
             self.setGeometry(geom)
@@ -566,7 +631,28 @@ class SlideShowWindow(QtWidgets.QWidget):
         self.scene.setBackgroundBrush(QtGui.QBrush(QtCore.Qt.black))
         self.view.setScene(self.scene)
 
-        self.view.setGeometry(self.rect())
+        self._layout_view()
+
+        self.view.installEventFilter(self)
+        self.view.viewport().installEventFilter(self)
+
+        if (
+            window_mode == "window"
+            and self.window_frame_style != "titlebar"
+        ):
+            # Hover moves (no button held) drive the resize cursor
+            # over the window edges; without mouse tracking, MouseMove
+            # only arrives while a button is held.
+            self.view.setMouseTracking(True)
+            self.view.viewport().setMouseTracking(True)
+
+        if (
+            window_mode == "window"
+            and self.window_show_buttons
+            and self.window_frame_style != "titlebar"
+        ):
+            self.view.viewport().setMouseTracking(True)
+            self._create_overlay_buttons()
 
         self.current_item = None
         self.next_item = None
@@ -606,9 +692,28 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         self._show_loading_screen()
 
+    def _layout_view(self):
+        """Position the view inside the window.
+
+        In the "border" frame style the view is inset by
+        BORDER_FRAME_WIDTH on all four sides; the ring left around
+        it shows the window background colour (set in __init__),
+        which draws a uniform frame. Every other style fills the
+        whole window.
+        """
+        rect = self.rect()
+        if (
+            self.window_mode == "window"
+            and self.window_frame_style == "border"
+        ):
+            inset = BORDER_FRAME_WIDTH
+            rect = rect.adjusted(inset, inset, -inset, -inset)
+        self.view.setGeometry(rect)
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        self.view.setGeometry(self.rect())
+        self._layout_view()
+        self._position_overlay_buttons()
 
         vw = self.view.viewport().width()
         vh = self.view.viewport().height()
@@ -616,6 +721,378 @@ class SlideShowWindow(QtWidgets.QWidget):
 
         if self.text_item and self.text_item.scene() == self.scene:
             self._update_text_position(self.text_item)
+
+    def _current_screen(self):
+        handle = self.windowHandle()
+        if handle is not None and handle.screen() is not None:
+            return handle.screen()
+        return QtGui.QGuiApplication.screenAt(self.frameGeometry().center())
+
+    @staticmethod
+    def _same_screen(first, second):
+        if first is None or second is None:
+            return False
+        return first is second or first.geometry() == second.geometry()
+
+    def _create_overlay_buttons(self):
+        # White text glyphs at full opacity: the round-1 standard icons
+        # were drawn dark and semi-transparent over a dark translucent
+        # background, which made the buttons hard to see.
+        button_style = (
+            "QToolButton { background-color: rgba(0, 0, 0, 170);"
+            " color: white; border: none; border-radius: 4px;"
+            " font-size: 15px; font-weight: bold; }"
+            "QToolButton:hover { background-color: rgba(80, 80, 80, 190); }"
+        )
+        close_style = (
+            "QToolButton { background-color: rgba(0, 0, 0, 170);"
+            " color: white; border: none; border-radius: 4px;"
+            " font-size: 15px; font-weight: bold; }"
+            "QToolButton:hover { background-color: rgba(180, 30, 30, 220); }"
+        )
+        btn_min = QtWidgets.QToolButton(self)
+        btn_min.setText("―")
+        btn_min.setFixedSize(38, 30)
+        btn_min.setStyleSheet(button_style)
+        btn_min.setFocusPolicy(QtCore.Qt.NoFocus)
+        btn_min.clicked.connect(self.showMinimized)
+        btn_min.hide()
+        btn_close = QtWidgets.QToolButton(self)
+        btn_close.setText("✕")
+        btn_close.setFixedSize(38, 30)
+        btn_close.setStyleSheet(close_style)
+        btn_close.setFocusPolicy(QtCore.Qt.NoFocus)
+        btn_close.clicked.connect(self.close)
+        btn_close.hide()
+        self._btn_overlay_minimize = btn_min
+        self._btn_overlay_close = btn_close
+        self._position_overlay_buttons()
+
+    def _position_overlay_buttons(self):
+        if self._btn_overlay_close is None:
+            return
+        margin = 4
+        gap = 2
+        btn_w = self._btn_overlay_close.width()
+        self._btn_overlay_close.move(self.width() - btn_w - margin, margin)
+        self._btn_overlay_minimize.move(
+            self.width() - btn_w * 2 - gap - margin, margin
+        )
+
+    def _update_overlay_buttons(self, pos):
+        if self._btn_overlay_close is None:
+            return
+        in_zone = pos.x() >= self.width() - 120 and pos.y() <= 46
+        self._btn_overlay_minimize.setVisible(in_zone)
+        self._btn_overlay_close.setVisible(in_zone)
+
+    def _hide_overlay_buttons(self):
+        if self._btn_overlay_close is None:
+            return
+        self._btn_overlay_minimize.hide()
+        self._btn_overlay_close.hide()
+
+    def _resize_edges_at(self, pos, margin=8):
+        edges = 0
+        if pos.x() <= margin:
+            edges |= QtCore.Qt.LeftEdge
+        elif pos.x() >= self.width() - margin - 1:
+            edges |= QtCore.Qt.RightEdge
+        if pos.y() <= margin:
+            edges |= QtCore.Qt.TopEdge
+        elif pos.y() >= self.height() - margin - 1:
+            edges |= QtCore.Qt.BottomEdge
+        return edges
+
+    @staticmethod
+    def _edge_sides(edges):
+        """Decompose a Qt edge bitmask into (left, top, right, bottom).
+
+        The decomposition compares against the Qt edge symbols
+        themselves, never their numeric values: hard-coding the
+        values once swapped the top/left axes and cancelled the
+        top-right and bottom-left corners (round 4 verification),
+        because the values the symbols stand for are Qt's business.
+        The pure helpers (resized_geometry, cursor_name_for_edges)
+        only ever receive these booleans.
+        """
+        return (
+            bool(edges & QtCore.Qt.LeftEdge),
+            bool(edges & QtCore.Qt.TopEdge),
+            bool(edges & QtCore.Qt.RightEdge),
+            bool(edges & QtCore.Qt.BottomEdge),
+        )
+
+    def _apply_resize_cursor(self, name):
+        """Set (or clear, for None) the resize cursor on the view."""
+        cursors = {
+            "size_hor": QtCore.Qt.SizeHorCursor,
+            "size_ver": QtCore.Qt.SizeVerCursor,
+            "size_fdiag": QtCore.Qt.SizeFDiagCursor,
+            "size_bdiag": QtCore.Qt.SizeBDiagCursor,
+        }
+        cursor = cursors.get(name)
+        for widget in (self.view, self.view.viewport()):
+            if cursor is None:
+                widget.unsetCursor()
+            else:
+                widget.setCursor(QtGui.QCursor(cursor))
+
+    def _update_resize_cursor(self, pos):
+        """Show the resize cursor for the edge under the pointer.
+
+        Only the title-bar-less styles in window mode resize from
+        their edges, and only when resizing is allowed; in every
+        other case the cursor is left alone.
+        """
+        if (
+            self.window_mode != "window"
+            or self.window_frame_style == "titlebar"
+            or not self.window_resizable
+        ):
+            return
+        self._apply_resize_cursor(
+            cursor_name_for_edges(
+                *self._edge_sides(self._resize_edges_at(pos))
+            )
+        )
+
+    def _set_grab_cursor(self):
+        """Show the closed-hand override cursor while dragging.
+
+        The flag records that this window pushed the override, so
+        _clear_grab_cursor only ever restores an override it owns:
+        a repeated set is a no-op, and someone else's override is
+        never popped by mistake. Never raises.
+        """
+        if self._grab_cursor_active:
+            return
+        try:
+            QtWidgets.QApplication.setOverrideCursor(
+                QtGui.QCursor(QtCore.Qt.ClosedHandCursor)
+            )
+            self._grab_cursor_active = True
+        except Exception:
+            pass
+
+    def _clear_grab_cursor(self):
+        """Restore the override cursor set by _set_grab_cursor."""
+        if not self._grab_cursor_active:
+            return
+        self._grab_cursor_active = False
+        try:
+            QtWidgets.QApplication.restoreOverrideCursor()
+        except Exception:
+            pass
+
+    def _handle_window_drag_press(self, pos, global_pos=None):
+        """Start a drag move or manual resize for title-bar-less styles.
+
+        Resizing is tracked manually (start geometry plus cursor
+        delta, applied on MouseMove in eventFilter): startSystemResize
+        did not take effect on the real machine in rounds 1-2 for
+        either title-bar-less style, while the grabMouse-based
+        tracking used by the fullscreen drag is proven there.
+        Non-edge presses fall back to the system move.
+        """
+        if self.window_frame_style == "titlebar":
+            return False
+        edges = self._resize_edges_at(pos)
+        if edges and self.window_resizable:
+            self._win_resize_sides = self._edge_sides(edges)
+            geometry = self.geometry()
+            self._win_resize_start_geometry = (
+                geometry.x(),
+                geometry.y(),
+                geometry.width(),
+                geometry.height(),
+            )
+            if global_pos is None:
+                global_pos = QtGui.QCursor.pos()
+            self._win_resize_start_global = (global_pos.x(), global_pos.y())
+            self.view.viewport().grabMouse()
+            self._apply_resize_cursor(
+                cursor_name_for_edges(*self._win_resize_sides)
+            )
+            return True
+        handle = self.windowHandle()
+        if handle is None:
+            return False
+        # The move itself is left to the OS system move. A grab
+        # override cursor was tried on this path (round 6) but
+        # never showed during the OS move loop on the real
+        # machine, so it was removed again as noise (round 7,
+        # J's decision); the README documents the drag-to-move
+        # operation instead. The grab cursor remains only on
+        # the self-tracked fullscreen drag.
+        handle.startSystemMove()
+        return True
+
+    def _update_window_resize(self, global_pos):
+        if (
+            self._win_resize_start_geometry is None
+            or self._win_resize_start_global is None
+        ):
+            return
+        result = resized_geometry(
+            self._win_resize_start_geometry,
+            *self._win_resize_sides,
+            global_pos.x() - self._win_resize_start_global[0],
+            global_pos.y() - self._win_resize_start_global[1],
+        )
+        if result is not None:
+            self.setGeometry(*result)
+
+    def _finish_window_resize(self):
+        self._win_resize_sides = (False, False, False, False)
+        self._win_resize_start_geometry = None
+        self._win_resize_start_global = None
+        self._apply_resize_cursor(None)
+        try:
+            self.view.viewport().releaseMouse()
+        except Exception:
+            pass
+
+    def _ensure_drag_chip(self):
+        if self._drag_chip is None:
+            chip = QtWidgets.QWidget(
+                None,
+                QtCore.Qt.Tool
+                | QtCore.Qt.FramelessWindowHint
+                | QtCore.Qt.WindowStaysOnTopHint
+                | QtCore.Qt.WindowDoesNotAcceptFocus,
+            )
+            chip.setAttribute(QtCore.Qt.WA_ShowWithoutActivating, True)
+            chip.setAttribute(QtCore.Qt.WA_TranslucentBackground, True)
+            chip.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents, True)
+            layout = QtWidgets.QHBoxLayout(chip)
+            layout.setContentsMargins(0, 0, 0, 0)
+            label = QtWidgets.QLabel(tr("drag_move_hint"))
+            label.setStyleSheet(DRAG_CHIP_STYLE)
+            label.setAlignment(QtCore.Qt.AlignCenter)
+            label.setWordWrap(True)
+            layout.addWidget(label)
+            chip.adjustSize()
+            self._drag_chip = chip
+        return self._drag_chip
+
+    def _show_drag_chip(self, global_pos):
+        chip = self._ensure_drag_chip()
+        chip.move(global_pos.x() + 18, global_pos.y() + 28)
+        chip.show()
+
+    def _hide_drag_chip(self):
+        if self._drag_chip is not None:
+            self._drag_chip.hide()
+
+    def _show_fullscreen_style(self):
+        if self.stay_on_top:
+            self.showFullScreen()
+        else:
+            self.showNormal()
+            self.setWindowState(QtCore.Qt.WindowMaximized)
+
+    def _move_fullscreen_to_screen(self, screen):
+        if screen is None:
+            return
+        self.setGeometry(screen.geometry())
+        self._show_fullscreen_style()
+
+    def restore_display(self):
+        """Bring the slideshow back from a minimized or hidden state."""
+        if self.isMinimized() or not self.isVisible():
+            if self.is_fullscreen_mode:
+                self._show_fullscreen_style()
+            else:
+                self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def _save_window_position(self):
+        try:
+            if self.window_mode != "window":
+                return
+            if self.isMinimized():
+                return
+            callback = getattr(self, "position_save_callback", None)
+            if callback is None:
+                return
+            state = self.windowState()
+            if state & (QtCore.Qt.WindowMaximized | QtCore.Qt.WindowFullScreen):
+                geometry = self.normalGeometry()
+            else:
+                geometry = self.geometry()
+            callback(int(geometry.x()), int(geometry.y()))
+        except Exception:
+            pass
+
+    def eventFilter(self, obj, event):
+        # The filter sits on both the view and its viewport: in the
+        # frameless style a press on the outermost pixels can land on
+        # the view widget itself, and the drag/resize handling must see
+        # every press. Points are mapped into window coordinates so the
+        # edge detection works the same for either target.
+        if obj is self.view.viewport() or obj is self.view:
+            event_type = event.type()
+            if event_type == QtCore.QEvent.MouseButtonPress:
+                if event.button() == QtCore.Qt.LeftButton and not getattr(
+                    self, "is_loading", True
+                ):
+                    if self.window_mode != "window":
+                        self._fs_drag_active = True
+                        self._set_grab_cursor()
+                        self.view.viewport().grabMouse()
+                        return True
+                    if self._handle_window_drag_press(
+                        obj.mapTo(self, event.pos()), event.globalPos()
+                    ):
+                        return True
+            elif event_type == QtCore.QEvent.MouseMove:
+                if self._fs_drag_active:
+                    self._update_fullscreen_drag()
+                elif self._win_resize_start_geometry is not None:
+                    self._update_window_resize(event.globalPos())
+                elif self.window_mode == "window":
+                    pos = obj.mapTo(self, event.pos())
+                    if not event.buttons():
+                        self._update_resize_cursor(pos)
+                    self._update_overlay_buttons(pos)
+            elif event_type == QtCore.QEvent.MouseButtonRelease:
+                if event.button() == QtCore.Qt.LeftButton:
+                    if self._fs_drag_active:
+                        self._finish_fullscreen_drag()
+                        return True
+                    if self._win_resize_start_geometry is not None:
+                        self._finish_window_resize()
+                        return True
+            elif event_type == QtCore.QEvent.Leave:
+                self._hide_overlay_buttons()
+                self._apply_resize_cursor(None)
+        return super().eventFilter(obj, event)
+
+    def _update_fullscreen_drag(self):
+        global_pos = QtGui.QCursor.pos()
+        target = QtGui.QGuiApplication.screenAt(global_pos)
+        if target is not None and not self._same_screen(
+            target, self._current_screen()
+        ):
+            self._show_drag_chip(global_pos)
+        else:
+            self._hide_drag_chip()
+
+    def _finish_fullscreen_drag(self):
+        self._fs_drag_active = False
+        self._clear_grab_cursor()
+        self._hide_drag_chip()
+        try:
+            self.view.viewport().releaseMouse()
+        except Exception:
+            pass
+        target = QtGui.QGuiApplication.screenAt(QtGui.QCursor.pos())
+        if target is not None and not self._same_screen(
+            target, self._current_screen()
+        ):
+            self._move_fullscreen_to_screen(target)
 
     def contextMenuEvent(self, event):
 
@@ -638,6 +1115,9 @@ class SlideShowWindow(QtWidgets.QWidget):
         action_pause.triggered.connect(self._toggle_pause)
 
         menu.addSeparator()
+
+        action_minimize = menu.addAction(tr("menu_minimize"))
+        action_minimize.triggered.connect(self.showMinimized)
 
         action_settings = menu.addAction(tr("menu_settings"))
         action_settings.triggered.connect(
@@ -668,11 +1148,26 @@ class SlideShowWindow(QtWidgets.QWidget):
         elif event.key() == QtCore.Qt.Key_Space:
             self._toggle_pause()
         elif event.key() == QtCore.Qt.Key_Right:
+            # Shift+arrows navigate too: the round-2 in-app Shift+arrow
+            # monitor move was dropped by J's decision (an accidental
+            # monitor jump while paging images is worse than no key
+            # move at all; fullscreen monitor moves stay drag-only).
             self._go_next()
         elif event.key() == QtCore.Qt.Key_Left:
             self._go_prev()
 
     def close(self):
+        self._save_window_position()
+        if self._win_resize_start_geometry is not None:
+            self._finish_window_resize()
+        if self._fs_drag_active:
+            self._fs_drag_active = False
+            try:
+                self.view.viewport().releaseMouse()
+            except Exception:
+                pass
+        self._clear_grab_cursor()
+        self._hide_drag_chip()
         self.slide_timer.stop()
         if self.animation_timer.isActive():
             self.animation_timer.stop()
@@ -680,6 +1175,8 @@ class SlideShowWindow(QtWidgets.QWidget):
         if hasattr(self, "main_window") and self.main_window:
             if hasattr(self.main_window, "pause_action"):
                 self.main_window.pause_action.setEnabled(False)
+            if hasattr(self.main_window, "show_slideshow_action"):
+                self.main_window.show_slideshow_action.setEnabled(False)
 
         super().close()
 
@@ -2612,6 +3109,10 @@ def load_profiles() -> Dict[str, Any]:
                 "random_order": True,
                 "ken_burns": True,
                 "fit_mode": "cover",
+                "window_x": None,
+                "window_y": None,
+                "window_frame_style": "titlebar",
+                "window_show_buttons": False,
                 "stay_on_top": False,
                 "show_filename": False,
                 "filename_v_pos": "bottom",
@@ -2664,6 +3165,260 @@ def _save_profiles_data(data: Dict[str, Any]):
         print(f"Profiles saved to {PROFILES_FILE }")
     except Exception as e:
         print(f"Error saving profiles: {e }")
+
+
+def merge_window_position(data, profile_name, x, y):
+    """Set only window_x/window_y of one profile in a profiles data dict.
+
+    Returns True when the profile was found and updated.
+    """
+    if not isinstance(data, dict):
+        return False
+    profiles = data.get("profiles")
+    if not isinstance(profiles, dict):
+        return False
+    config = profiles.get(profile_name)
+    if not isinstance(config, dict):
+        return False
+    config["window_x"] = int(x)
+    config["window_y"] = int(y)
+    return True
+
+
+def rect_intersects_any_screen(x, y, width, height, screen_geometries):
+    """True if the rect (x, y, width, height) overlaps any screen geometry.
+
+    screen_geometries is an iterable of (sx, sy, sw, sh) tuples.
+    """
+    if not isinstance(x, int) or not isinstance(y, int):
+        return False
+    if isinstance(x, bool) or isinstance(y, bool):
+        return False
+    right = x + max(1, int(width))
+    bottom = y + max(1, int(height))
+    for sx, sy, sw, sh in screen_geometries:
+        if x < sx + sw and right > sx and y < sy + sh and bottom > sy:
+            return True
+    return False
+
+
+def tray_tooltip_text(profile_name):
+    return f"Cinematic Slideshow - {profile_name}"
+
+
+WINDOW_FRAME_STYLES = ("titlebar", "border", "none")
+
+
+def normalize_window_frame_style(value):
+    """Return a valid window frame style, defaulting to "titlebar"."""
+    if value in WINDOW_FRAME_STYLES:
+        return value
+    return "titlebar"
+
+
+def frame_style_to_index(value):
+    return WINDOW_FRAME_STYLES.index(normalize_window_frame_style(value))
+
+
+def index_to_frame_style(index):
+    if isinstance(index, int) and 0 <= index < len(WINDOW_FRAME_STYLES):
+        return WINDOW_FRAME_STYLES[index]
+    return "titlebar"
+
+
+def should_apply_tool_style(is_fullscreen):
+    """Return True when the slide window gets the tool-window style.
+
+    The style hides the window from the taskbar and Alt-Tab, but the
+    shell then also stops handling Win+Shift+arrows for it, and the
+    title bar shrinks to a tool window's (close button only). J's
+    decision: apply it in fullscreen mode only, so window mode stays a
+    completely normal window with a taskbar button, Alt-Tab presence,
+    Win+Shift+arrows and the standard title bar.
+    """
+    return bool(is_fullscreen)
+
+
+# Manual window resizing never shrinks the window below the sizes
+# the settings themselves allow (width 320 px, height 240 px and up).
+MIN_WINDOW_WIDTH = 320
+MIN_WINDOW_HEIGHT = 240
+
+# Width of the self-drawn frame in the "border" window frame style
+# (the view is inset by this much on every side), and the fallback
+# frame colour for when the Windows accent colour is unavailable.
+BORDER_FRAME_WIDTH = 2
+BORDER_FRAME_COLOR = "#666666"
+
+
+def resized_geometry(geometry, left, top, right, bottom, dx, dy,
+                     min_width=MIN_WINDOW_WIDTH,
+                     min_height=MIN_WINDOW_HEIGHT):
+    """Return the (x, y, width, height) for a manual edge drag.
+
+    geometry is the window geometry captured when the drag started
+    and dx/dy the cursor movement since the press. left, top, right
+    and bottom are plain booleans saying which edges are being
+    dragged, decomposed from the Qt edge flags by the window (see
+    SlideShowWindow._edge_sides): this function never sees the
+    flags' numeric values, whose hard-coded decoding once swapped
+    the top/left axes and cancelled two corners (round 4). Dragging
+    a left or top edge moves the position as well as the size; once
+    the minimum size is reached the position stops too, so the
+    opposite edge stays fixed. If both sides of one axis are True at
+    once (a contradiction the window never produces), that axis is
+    left unchanged. Returns None for invalid input and the unchanged
+    geometry when no edge is given.
+    """
+    if geometry is None:
+        return None
+    if not all(isinstance(side, bool)
+               for side in (left, top, right, bottom)):
+        return None
+    try:
+        x, y, width, height = (int(value) for value in geometry)
+        dx = int(dx)
+        dy = int(dy)
+        min_width = int(min_width)
+        min_height = int(min_height)
+    except (TypeError, ValueError):
+        return None
+    if right and not left:
+        width = max(min_width, width + dx)
+    if bottom and not top:
+        height = max(min_height, height + dy)
+    if left and not right:
+        new_width = max(min_width, width - dx)
+        x += width - new_width
+        width = new_width
+    if top and not bottom:
+        new_height = max(min_height, height - dy)
+        y += height - new_height
+        height = new_height
+    return (x, y, width, height)
+
+
+def cursor_name_for_edges(left, top, right, bottom):
+    """Return the resize cursor name for the edges under the pointer.
+
+    left, top, right and bottom are plain booleans saying which
+    window edges the pointer is over, decomposed from the Qt edge
+    flags by the window (see SlideShowWindow._edge_sides), so this
+    function never depends on the flags' numeric values. A single
+    horizontal edge (left or right only) gives "size_hor" and a
+    single vertical edge "size_ver"; corners give "size_fdiag"
+    (top-left and bottom-right, the NW-SE diagonal) or "size_bdiag"
+    (top-right and bottom-left, the NE-SW diagonal). No edge,
+    contradictory edges (both sides of an axis) and non-boolean
+    input give None. Plain names instead of Qt enums keep the
+    mapping testable without Qt; the window translates them in
+    _apply_resize_cursor.
+    """
+    if not all(isinstance(side, bool)
+               for side in (left, top, right, bottom)):
+        return None
+    horizontal = left != right
+    vertical = top != bottom
+    if horizontal and vertical:
+        # One horizontal and one vertical edge: a corner. Left+top
+        # and right+bottom lie on the same (NW-SE) diagonal.
+        if left == top:
+            return "size_fdiag"
+        return "size_bdiag"
+    if horizontal:
+        return "size_hor"
+    if vertical:
+        return "size_ver"
+    return None
+
+
+def accent_color_from_dword(value):
+    """Convert a DWM AccentColor DWORD to "#rrggbb", or None.
+
+    The registry stores the colour as 0xAABBGGRR (alpha, blue,
+    green, red), so the red and blue bytes swap places in HTML
+    notation. Anything that is not a plain 32-bit integer (bool
+    included) gives None.
+    """
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    if not 0 <= value <= 0xFFFFFFFF:
+        return None
+    red = value & 0xFF
+    green = (value >> 8) & 0xFF
+    blue = (value >> 16) & 0xFF
+    return "#{:02x}{:02x}{:02x}".format(red, green, blue)
+
+
+def get_windows_accent_color():
+    """Return the user's Windows accent colour as "#rrggbb", or None.
+
+    Reads the AccentColor value of the DWM key under HKCU.
+    Any failure (not Windows, winreg unavailable, key or value
+    missing, unexpected type) gives None so the caller can fall
+    back to BORDER_FRAME_COLOR; this never raises. The colour is
+    used as-is, however light or dark: it is the user's own OS
+    setting.
+    """
+    if sys.platform != "win32":
+        return None
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\DWM",
+        ) as key:
+            value, _value_type = winreg.QueryValueEx(key, "AccentColor")
+    except Exception:
+        return None
+    return accent_color_from_dword(value)
+
+
+# Fullscreen drag hint chip style: a white, framed label about twice
+# the size of the round-1 chip, so it stays readable over any image.
+DRAG_CHIP_STYLE = (
+    "background-color: white; color: #111111;"
+    " border: 2px solid #333333; border-radius: 10px;"
+    " padding: 12px 20px; font-size: 26px; font-weight: bold;"
+)
+
+
+def _apply_tool_window_style(widget):
+    """Hide a top-level window from the taskbar and Alt-Tab on Windows.
+
+    Adds WS_EX_TOOLWINDOW and removes WS_EX_APPWINDOW. The window keeps
+    its normal behaviour; only its shell presence changes.
+    """
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+
+        hwnd = int(widget.winId())
+        if not hwnd:
+            return
+        user32 = ctypes.windll.user32
+        gwl_exstyle = -20
+        ws_ex_toolwindow = 0x00000080
+        ws_ex_appwindow = 0x00040000
+        get_long = getattr(user32, "GetWindowLongPtrW", None) or getattr(
+            user32, "GetWindowLongW", None
+        )
+        set_long = getattr(user32, "SetWindowLongPtrW", None) or getattr(
+            user32, "SetWindowLongW", None
+        )
+        if get_long is None or set_long is None:
+            return
+        ex_style = get_long(hwnd, gwl_exstyle)
+        new_style = (ex_style | ws_ex_toolwindow) & ~ws_ex_appwindow
+        if new_style == ex_style:
+            return
+        set_long(hwnd, gwl_exstyle, new_style)
+        swp_flags = 0x0002 | 0x0001 | 0x0004 | 0x0020  # NOMOVE|NOSIZE|NOZORDER|FRAMECHANGED
+        user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, swp_flags)
+    except Exception:
+        pass
 
 
 def _version_tuple(text):
@@ -2985,6 +3740,21 @@ class MainWindow(QtWidgets.QWidget):
         self.chk_window_resizable = QtWidgets.QCheckBox(tr("chk_window_resizable"))
         self.chk_window_resizable.setChecked(True)
 
+        self.radio_frame_titlebar = QtWidgets.QRadioButton(
+            tr("frame_style_titlebar")
+        )
+        self.radio_frame_border = QtWidgets.QRadioButton(tr("frame_style_border"))
+        self.radio_frame_none = QtWidgets.QRadioButton(tr("frame_style_none"))
+        self.radio_frame_titlebar.setChecked(True)
+        self.radio_frame_titlebar.toggled.connect(self._on_mode_changed)
+        self.radio_frame_border.toggled.connect(self._on_mode_changed)
+        self.radio_frame_none.toggled.connect(self._on_mode_changed)
+
+        self.chk_window_show_buttons = QtWidgets.QCheckBox(
+            tr("label_window_show_buttons")
+        )
+        self.chk_window_show_buttons.setChecked(False)
+
         self.radio_mode_fullscreen.toggled.connect(self._on_mode_changed)
         self.radio_mode_window.toggled.connect(self._on_mode_changed)
 
@@ -3244,6 +4014,18 @@ class MainWindow(QtWidgets.QWidget):
         filename_layout.addWidget(self.filename_h_offset_spin, 2, 4)
         display_layout.addWidget(filename_group, 3, 2, 1, 3)
 
+        self.frame_style_group = QtWidgets.QGroupBox(
+            tr("label_window_frame_style")
+        )
+        frame_style_layout = QtWidgets.QVBoxLayout(self.frame_style_group)
+        frame_radios_h = QtWidgets.QHBoxLayout()
+        frame_radios_h.addWidget(self.radio_frame_titlebar)
+        frame_radios_h.addWidget(self.radio_frame_border)
+        frame_radios_h.addWidget(self.radio_frame_none)
+        frame_radios_h.addStretch()
+        frame_style_layout.addLayout(frame_radios_h)
+        frame_style_layout.addWidget(self.chk_window_show_buttons)
+
         effect_group = QtWidgets.QGroupBox(tr("group_effect"))
         effect_layout = QtWidgets.QVBoxLayout(effect_group)
 
@@ -3334,6 +4116,7 @@ class MainWindow(QtWidgets.QWidget):
         display_tab = QtWidgets.QWidget()
         display_tab_layout = QtWidgets.QVBoxLayout(display_tab)
         display_tab_layout.addWidget(display_group)
+        display_tab_layout.addWidget(self.frame_style_group)
         display_tab_layout.addStretch(1)
 
         effect_tab = QtWidgets.QWidget()
@@ -3584,6 +4367,13 @@ class MainWindow(QtWidgets.QWidget):
         self.window_width_spin.setToolTip(tr("tooltip_window_width"))
         self.window_height_spin.setToolTip(tr("tooltip_window_height"))
         self.chk_window_resizable.setToolTip(tr("tooltip_window_resizable"))
+        self.frame_style_group.setToolTip(tr("tooltip_window_frame_style"))
+        self.radio_frame_titlebar.setToolTip(tr("tooltip_window_frame_style"))
+        self.radio_frame_border.setToolTip(tr("tooltip_frame_drag_move"))
+        self.radio_frame_none.setToolTip(tr("tooltip_frame_drag_move"))
+        self.chk_window_show_buttons.setToolTip(
+            tr("tooltip_window_show_buttons")
+        )
 
         self.monitor_combo.setToolTip(tr("tooltip_monitor_select"))
         self.interval_spin.setToolTip(tr("tooltip_interval"))
@@ -3728,6 +4518,17 @@ class MainWindow(QtWidgets.QWidget):
     def _on_apply_clicked(self):
         self._write_current_profile()
 
+    def _current_ui_frame_style(self):
+        if hasattr(self, "radio_frame_border") and self.radio_frame_border.isChecked():
+            return "border"
+        if hasattr(self, "radio_frame_none") and self.radio_frame_none.isChecked():
+            return "none"
+        if hasattr(self, "radio_frame_titlebar"):
+            return "titlebar"
+        return normalize_window_frame_style(
+            getattr(self, "_loaded_frame_style", "titlebar")
+        )
+
     def _on_mode_changed(self):
         is_window_mode = self.radio_mode_window.isChecked()
 
@@ -3736,6 +4537,16 @@ class MainWindow(QtWidgets.QWidget):
         self.chk_window_resizable.setEnabled(is_window_mode)
         self.monitor_combo.setEnabled(not is_window_mode)
         self.btn_apply_current_size.setEnabled(is_window_mode)
+        # The frame-style group applies only to window mode; disabling the
+        # group also greys out its radios and the buttons checkbox. Within
+        # window mode, the buttons checkbox additionally needs a
+        # title-bar-less style to be meaningful.
+        if hasattr(self, "frame_style_group"):
+            self.frame_style_group.setEnabled(is_window_mode)
+        if hasattr(self, "chk_window_show_buttons"):
+            self.chk_window_show_buttons.setEnabled(
+                is_window_mode and self._current_ui_frame_style() != "titlebar"
+            )
 
     def _on_apply_current_size(self):
         if self.radio_mode_window.isChecked() and self.slideshow_window:
@@ -3763,6 +4574,10 @@ class MainWindow(QtWidgets.QWidget):
             "window_width": 1280,
             "window_height": 768,
             "window_resizable": True,
+            "window_frame_style": "titlebar",
+            "window_show_buttons": False,
+            "window_x": None,
+            "window_y": None,
             "fade_duration_ms": 1000,
             "random_order": True,
             "ken_burns": True,
@@ -3856,6 +4671,22 @@ class MainWindow(QtWidgets.QWidget):
                 self, tr("title_error"), tr("error_profile_write_failed").format(e=e)
             )
 
+    def _save_window_position(self, profile_name, x, y):
+        """Persist only the window position of one profile.
+
+        Re-reads profiles.json so changes made by other instances are
+        kept, and mirrors the values into the in-memory profiles.
+        """
+        try:
+            data = load_profiles()
+            if merge_window_position(data, profile_name, x, y):
+                _save_profiles_data(data)
+                if profile_name in self.profiles:
+                    self.profiles[profile_name]["window_x"] = int(x)
+                    self.profiles[profile_name]["window_y"] = int(y)
+        except Exception:
+            pass
+
     def _load_profile_list(self):
         self.profile_combo.blockSignals(True)
         self.profile_combo.clear()
@@ -3915,6 +4746,10 @@ class MainWindow(QtWidgets.QWidget):
             "window_width": config.get("window_width", 1280),
             "window_height": config.get("window_height", 768),
             "window_resizable": config.get("window_resizable", True),
+            "window_frame_style": normalize_window_frame_style(
+                config.get("window_frame_style", "titlebar")
+            ),
+            "window_show_buttons": config.get("window_show_buttons", False),
         }
 
         self.blockSignals(True)
@@ -3947,6 +4782,17 @@ class MainWindow(QtWidgets.QWidget):
         self.window_width_spin.setValue(config.get("window_width", 1280))
         self.window_height_spin.setValue(config.get("window_height", 768))
         self.chk_window_resizable.setChecked(config.get("window_resizable", True))
+        self._loaded_frame_style = normalize_window_frame_style(
+            config.get("window_frame_style", "titlebar")
+        )
+        self.radio_frame_titlebar.setChecked(
+            self._loaded_frame_style == "titlebar"
+        )
+        self.radio_frame_border.setChecked(self._loaded_frame_style == "border")
+        self.radio_frame_none.setChecked(self._loaded_frame_style == "none")
+        self.chk_window_show_buttons.setChecked(
+            config.get("window_show_buttons", False)
+        )
 
         self._on_mode_changed()
 
@@ -4085,6 +4931,8 @@ class MainWindow(QtWidgets.QWidget):
             config["window_width"] = self.window_width_spin.value()
             config["window_height"] = self.window_height_spin.value()
             config["window_resizable"] = self.chk_window_resizable.isChecked()
+            config["window_frame_style"] = self._current_ui_frame_style()
+            config["window_show_buttons"] = self.chk_window_show_buttons.isChecked()
             config["fade_duration_ms"] = int(self.fade_spin.value() * 1000)
             config["random_order"] = self.radio_order_random.isChecked()
             config["ken_burns"] = self.chk_ken.isChecked()
@@ -4202,6 +5050,8 @@ class MainWindow(QtWidgets.QWidget):
             "window_width": self.window_width_spin.value(),
             "window_height": self.window_height_spin.value(),
             "window_resizable": self.chk_window_resizable.isChecked(),
+            "window_frame_style": self._current_ui_frame_style(),
+            "window_show_buttons": self.chk_window_show_buttons.isChecked(),
             "fade_duration_ms": int(self.fade_spin.value() * 1000),
             "random_order": self.radio_order_random.isChecked(),
             "ken_burns": self.chk_ken.isChecked(),
@@ -4822,15 +5672,28 @@ class MainWindow(QtWidgets.QWidget):
                 window_width=config.get("window_width", 1280),
                 window_height=config.get("window_height", 768),
                 window_resizable=config.get("window_resizable", True),
+                window_frame_style=config.get("window_frame_style", "titlebar"),
+                window_show_buttons=config.get("window_show_buttons", False),
+                window_x=config.get("window_x"),
+                window_y=config.get("window_y"),
             )
 
             self.slideshow_window.showSettingsRequested.connect(
                 self._on_slideshow_settings_requested
             )
 
+            started_profile = self.current_profile
+            self.slideshow_window.position_save_callback = (
+                lambda x, y, name=started_profile: self._save_window_position(
+                    name, x, y
+                )
+            )
+
             self.slideshow_window.show()
             if hasattr(self, "pause_action"):
                 self.pause_action.setEnabled(True)
+            if hasattr(self, "show_slideshow_action"):
+                self.show_slideshow_action.setEnabled(True)
 
         except NameError:
             QtWidgets.QMessageBox.critical(
@@ -4946,7 +5809,7 @@ class MainWindow(QtWidgets.QWidget):
             icon = self.style().standardIcon(QtWidgets.QStyle.SP_ComputerIcon)
             self.tray_icon.setIcon(icon)
 
-        self.tray_icon.setToolTip(f"Cinematic Slideshow - {self.current_profile }")
+        self._update_tray_tooltip()
 
         self._create_tray_menu()
 
@@ -4957,6 +5820,19 @@ class MainWindow(QtWidgets.QWidget):
 
     def _create_tray_menu(self):
         tray_menu = QtWidgets.QMenu()
+
+        self.show_slideshow_action = tray_menu.addAction(tr("tray_show_slideshow"))
+        self.show_slideshow_action.setIcon(
+            self.style().standardIcon(QtWidgets.QStyle.SP_ComputerIcon)
+        )
+        self.show_slideshow_action.triggered.connect(
+            self._show_slideshow_from_tray
+        )
+        self.show_slideshow_action.setEnabled(
+            bool(getattr(self, "slideshow_window", None))
+        )
+
+        tray_menu.addSeparator()
 
         profile_menu = tray_menu.addMenu(tr("tray_profile_switch"))
         profile_menu.setIcon(
@@ -5010,7 +5886,10 @@ class MainWindow(QtWidgets.QWidget):
 
     def _on_tray_activated(self, reason):
         if reason == QtWidgets.QSystemTrayIcon.DoubleClick:
-            self._show_settings_from_tray()
+            if getattr(self, "slideshow_window", None):
+                self._show_slideshow_from_tray()
+            else:
+                self._show_settings_from_tray()
 
     def _switch_profile_and_restart(self, profile_name: str):
         if profile_name == self.current_profile:
@@ -5018,6 +5897,7 @@ class MainWindow(QtWidgets.QWidget):
         self.current_profile = profile_name
         self.profile_combo.setCurrentText(profile_name)
         self._load_current_profile()
+        self._update_tray_tooltip()
         try:
             if os.path.exists(PROFILES_FILE):
                 with open(PROFILES_FILE, "r", encoding="utf-8") as f:
@@ -5037,6 +5917,7 @@ class MainWindow(QtWidgets.QWidget):
             action.setChecked(action.text() == profile_name)
 
     def _update_tray_menu(self):
+        self._update_tray_tooltip()
         if hasattr(self, "tray_icon") and self.tray_icon:
 
             self.tray_icon.setContextMenu(None)
@@ -5046,6 +5927,24 @@ class MainWindow(QtWidgets.QWidget):
     def _toggle_pause_from_tray(self):
         if hasattr(self, "slideshow_window") and self.slideshow_window:
             self.slideshow_window._toggle_pause()
+
+    def _update_tray_tooltip(self):
+        tray = getattr(self, "tray_icon", None)
+        if tray is not None:
+            tray.setToolTip(tray_tooltip_text(self.current_profile))
+
+    def _show_slideshow_from_tray(self):
+        window = getattr(self, "slideshow_window", None)
+        if window is None:
+            self._show_settings_from_tray()
+            return
+        if window.isMinimized():
+            window.restore_display()
+        else:
+            if not window.isVisible():
+                window.show()
+            window.raise_()
+            window.activateWindow()
 
     def _show_settings_from_tray(self):
         if hasattr(self, "slideshow_window") and self.slideshow_window:
@@ -5073,6 +5972,7 @@ def start_slideshow_direct(profile_name: str, profile_data: Dict[str, Any]):
     main_window.hide()
 
     main_window.current_profile = profile_name
+    main_window._update_tray_tooltip()
     if profile_name not in main_window.profiles:
         main_window.profiles[profile_name] = profile_data
     main_window.profile_combo.setCurrentText(profile_name)
@@ -5119,6 +6019,8 @@ def start_slideshow_direct(profile_name: str, profile_data: Dict[str, Any]):
     window_width = profile_data.get("window_width", 1280)
     window_height = profile_data.get("window_height", 768)
     window_resizable = profile_data.get("window_resizable", True)
+    window_frame_style = profile_data.get("window_frame_style", "titlebar")
+    window_show_buttons = profile_data.get("window_show_buttons", False)
     ken_burns_patterns = profile_data.get(
         "ken_burns_patterns",
         {
@@ -5159,10 +6061,17 @@ def start_slideshow_direct(profile_name: str, profile_data: Dict[str, Any]):
             window_width=window_width,
             window_height=window_height,
             window_resizable=window_resizable,
+            window_frame_style=window_frame_style,
+            window_show_buttons=window_show_buttons,
+            window_x=profile_data.get("window_x"),
+            window_y=profile_data.get("window_y"),
             main_window=main_window,
         )
 
         main_window.slideshow_window = slideshow_win
+        slideshow_win.position_save_callback = (
+            lambda x, y: main_window._save_window_position(profile_name, x, y)
+        )
 
         slideshow_win.showSettingsRequested.connect(
             main_window._on_slideshow_settings_requested
@@ -5170,6 +6079,9 @@ def start_slideshow_direct(profile_name: str, profile_data: Dict[str, Any]):
 
         if hasattr(main_window, "pause_action"):
             main_window.pause_action.setEnabled(True)
+
+        if hasattr(main_window, "show_slideshow_action"):
+            main_window.show_slideshow_action.setEnabled(True)
 
         def on_slideshow_closed():
             if hasattr(main_window, "pause_action"):
